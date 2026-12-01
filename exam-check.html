@@ -26,6 +26,7 @@
 <script src="juego.js?v=2"></script>
 <script src="ifhelp.js?v=1"></script>
 <script>
+if (new Date() < new Date(2026, 11, 9) && !/[?&]preview\b/.test(location.search)) { document.getElementById("app").innerHTML = `<div style="max-width:620px;margin:60px auto;text-align:center;font-family:-apple-system,Arial,sans-serif;color:#fff;background:#0008;border-radius:16px;padding:24px"><div style="font-size:64px">🔒</div><h1>Coming soon!</h1><p>This game opens on <b>9 December</b>.<br><i>Dieses Spiel ist ab dem 9. Dezember freigeschaltet.</i></p><p><a href="./" style="color:#ffd23a">← All games</a></p></div>`; throw new Error("locked until 9 Dec"); }
 const F = IFH.F;
 const RAO = { face: "👩🏽‍💼", name: "Ms Rao (Helping Hands India)" };
 const lev = (a, b) => { const m = []; for (let i = 0; i <= a.length; i++) { m[i] = [i]; for (let j = 1; j <= b.length; j++) m[i][j] = i ? Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; } return m[a.length][b.length]; };
