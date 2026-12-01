@@ -102,6 +102,7 @@ function handle(d) {
   loadCat();
   if (d.action === "scores") return { ok: true, scores: scores() };
   if (d.action === "houses") return { ok: true, houses: houses() };
+  if (d.action === "live") return { ok: true, live: live(d) };
   const a = auth(d);
   if (a.error) return { ok: false, error: a.error };
   const p = a.p;
@@ -357,6 +358,33 @@ function scores() {
       .map(x => Object.assign(x, { eq: eq[x.nr] || DEFAULT, level: levelOf(xp[x.nr] || 0) }));
   });
   return out;
+}
+
+/** Live-Highscore einer Stunde: beste Sterne pro Spiel im Zeitfenster, ausgewählte Spiele doppelt. Nur Nummern. */
+function live(d) {
+  const from = Number(d.from) || 0, to = Number(d.to) || 8640000000000000;
+  const games = Array.isArray(d.games) ? d.games.map(String).slice(0, 20) : [];
+  const dbl = Array.isArray(d.double) ? d.double.map(String) : [];
+  const best = {};
+  allResults().forEach(r => {
+    if (!(r[0] instanceof Date)) return;
+    const t = r[0].getTime(), g = String(r[2]), nr = String(r[1]);
+    if (t < from || t > to || games.indexOf(g) < 0) return;
+    const s = Number(r[4]) || 0, m = Number(r[3]) || 0;
+    best[nr] = best[nr] || {};
+    const b = best[nr][g];
+    if (!b || s > b.s || (s === b.s && m < b.m)) best[nr][g] = { s: s, m: m, t: t };
+  });
+  const P = players(), eq = {};
+  for (let i = 1; i < P.v.length; i++) eq[String(P.v[i][C.NR])] = equippedOf(P.v[i]);
+  let sum = 0;
+  const list = Object.keys(best).map(nr => {
+    let pts = 0, mis = 0, last = 0, n = 0;
+    Object.keys(best[nr]).forEach(g => { const b = best[nr][g]; pts += b.s * (dbl.indexOf(g) >= 0 ? 2 : 1); mis += b.m; last = Math.max(last, b.t); n++; });
+    sum += pts;
+    return { nr: nr, pts: pts, games: n, mistakes: mis, last: last };
+  }).sort((a, b) => b.pts - a.pts || a.mistakes - b.mistakes || a.last - b.last);
+  return { top: list.slice(0, 5).map(x => ({ nr: x.nr, pts: x.pts, games: x.games, eq: eq[x.nr] || DEFAULT })), players: list.length, stars: sum };
 }
 
 /** Blatt "Übersicht": eine Zeile pro Spieler, eine Spalte pro Spiel (beste Sterne). */

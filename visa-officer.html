@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>The Visa Officer · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:radial-gradient(ellipse at 50% 0%,#3a3020 0%,#0e0a04 70%);--panel:#1e1810;--txt:#fff8ea;--muted:#d8c8a0;--line:#4a3c20;--btn:#2a2214;--accent:#e8b23a;--accentTxt:#2a1a00;--accent2:#ffe0a0;--bubble:#2e2416;--input:#120e06;--ok:#7ef0a0;--bad:#ff7a5a}
+  .office{position:relative;height:220px;overflow:hidden;border-radius:14px 14px 0 0;background:linear-gradient(#5a4a30,#3a2e1c 62%,#6a4a2a 63%,#4a3218)}
+  .office .sign{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#1a3a6a;color:#fff;font-weight:900;font-size:13px;letter-spacing:.12em;padding:4px 12px;border-radius:4px}
+  .office .hero{position:absolute;left:6%;bottom:22px;width:92px;height:92px;border-radius:50%;overflow:hidden;background:#fff;border:4px solid #3ab0ff;box-shadow:0 0 18px #3ab0ff88}
+  .office .boss{position:absolute;right:9%;bottom:30px;font-size:96px;line-height:1;transition:transform .2s}
+  .office .boss.hit{animation:hit .45s}
+  @keyframes hit{30%{transform:translateY(-14px) rotate(-6deg)}}
+  .office .boss.rage{animation:rage 1s 2}
+  @keyframes rage{25%{transform:translateX(-8px) rotate(-4deg)}75%{transform:translateX(8px) rotate(4deg)}}
+  .office .pile{position:absolute;right:30%;bottom:28px;display:flex;flex-direction:column-reverse;align-items:center}
+  .office .pile i{display:block;width:54px;height:7px;background:#f4efe0;border:1px solid #b8a880;margin-top:-1px;border-radius:2px}
+  .office .bar{position:absolute;left:4%;top:40px;width:34%}
+  .office .bar .nm{font-weight:900;font-size:13px;letter-spacing:.06em}
+  .office .bar .b{height:16px;border-radius:9px;background:#0008;border:2px solid #e8b23a;overflow:hidden;margin-top:3px}
+  .office .bar .b i{display:block;height:100%;background:linear-gradient(90deg,#3fd27a,#e8f03a);transition:width .6s}
+  .office .stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg);font-size:46px;font-weight:900;color:#d22;border:6px solid #d22;border-radius:10px;padding:2px 14px;opacity:.9;letter-spacing:.08em;background:#fff8}
+  .office .say{position:absolute;right:24%;bottom:104px;max-width:36%;background:#fff;color:#3a2a0a;border-radius:12px;padding:6px 10px;font-size:14px;font-weight:700}
+  .office .say:after{content:"";position:absolute;right:-8px;bottom:10px;border:8px solid transparent;border-left-color:#fff}
+  .office .ph{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font-weight:900;font-size:14px;color:#ffe0a0;letter-spacing:.1em}
+  .lock{max-width:720px;margin:20px auto}
+  .lock .st{display:flex;align-items:center;gap:12px;background:var(--bubble);border-radius:12px;padding:10px 14px;margin:8px 0}
+  .lock .st a{margin-left:auto;text-decoration:none}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="game.js?v=13"></script>
+<script src="juego.js?v=2"></script>
+<script src="ifhelp.js?v=1"></script>
+<script>
+const F = IFH.F;
+const lev = (a, b) => { const m = []; for (let i = 0; i <= a.length; i++) { m[i] = [i]; for (let j = 1; j <= b.length; j++) m[i][j] = i ? Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; } return m[a.length][b.length]; };
+const SP = "Almost! Check the spelling. – Fast! Achte auf die Rechtschreibung.";
+const OF = { face: "🧔🏽‍♂️", name: "Officer Stampwala" };
+const D = (q, a) => ({ t: "type", who: OF, task: "Which word is it?", taskDe: "Welches Wort ist gemeint?", q, a, ph: "type the word …", check: g => a.split("|").some(w => lev(g, w) <= 2) ? SP : null });
+const L = (q, a) => ({ t: "fill", task: "Complete the word. The first letter is given.", taskDe: "Ergänze das Wort.", q, a: [a], w: 160, check: g => a.split("|").some(w => lev(g, w) <= 2) ? SP : null });
+const LINES = ["Papers, please! Next! … Hmm. Let me check your documents very carefully.", "Interview time. Tell me about your plans – and no mistakes!", "One last thing. Then I MIGHT use my stamp …"];
+const TRAIN = ["bazaar", "company-spy", "polite", "night-train"];
+const cfg = {
+  id: "visa-officer", key: "e10-visa-officer", icon: "🛂", topic: "Exam boss · Unit 2", title: "The Visa Officer",
+  intro: `<p>Your flight to India leaves in three hours – but you still don't have your <b>visa</b>! At the embassy you meet <b>Officer Stampwala</b>, the strictest officer in the whole building.</p>
+    <p>He only uses his stamp if everything is correct. Every mistake puts more paperwork on his desk. 📄📄📄 <b>Everything from the test</b> comes up: words, texts with first letters, if-sentences and polite e-mails.</p>
+    <p class="de">Der Exam Boss: 3 Phasen mit allem aus der Klassenarbeit. Jede richtige Antwort füllt den Visa-Balken, jeder Fehler kostet ein Herz – du kannst aber immer weiterkämpfen.</p>`,
+  goLabel: "🛂 Go to the counter", time: "approx. 12 minutes", rulesLabel: "Test rules",
+  rules: IFH.RULES + `<h2>Polite e-mails</h2><div class="rule">Dear Sir or Madam, … Yours faithfully, · Dear Ms Rao, … Yours sincerely,<br>I was wondering if … · Could you tell me <b>where the office is</b>? (normal word order!) · Would it be possible to …?</div>`,
+  stages: [
+    { label: "Phase 1", title: "Papers, please!", go: "🛂 Show your papers", memo: "📌 Read the whole explanation · noun or verb (to …)? · check the form: -s, -ed · spelling counts!", tasks: [
+      D("a document you need to enter another country, often a stamp in your passport", "visa"),
+      D("a person in your family, for example an aunt or a cousin", "relative"),
+      D("the place where you live and sleep during your project", "accommodation"),
+      D("your hours, your pay and the place where you work", "working conditions"),
+      D("the time when you are somewhere as a visitor", "stay"),
+      L("Flights are not i___ in the price of the project.", "ncluded|included"),
+      L("You must be f___ and able to work hard.", "it|fit") ] },
+    { label: "Phase 2", title: "The interview", go: "🎤 Start the interview", memo: "📌 Type I: if + present → will · Type II: if + past → would · never will / would in the if-clause", tasks: [
+      F(1, "If you ___ the form today, you ___ your visa next week.", ["send", "get"], ["send", "will get|'ll get"]),
+      F(1, "If the kids ___ English, they ___ better jobs later.", ["learn", "find"], ["learn", "will find|'ll find"]),
+      F(2, "I ___ much happier if people ___ their forms correctly!", ["be", "fill in"], ["would be|'d be", "filled in"]),
+      F(2, "If I ___ you, I ___ a lot of water in Rajasthan.", ["be", "drink"], ["were|was", "would drink|'d drink"]),
+      F(2, "If you ___ any English, I ___ you a visa for this project.", ["not speak", "not give"], ["didn't speak|did not speak", "wouldn't give|would not give"]),
+      { t: "choice", who: OF, task: "Which sentence is correct?", taskDe: "Welcher Satz ist richtig?", opts: ["If I had time, I would help.", "If I would have time, I would help.", "If I had time, I will help."], a: "If I had time, I would help.", hint: "Type II: if + simple past (had) → would. Never would in the if-clause." } ] },
+    { label: "Final phase", title: "The last stamp", go: "💥 Get the stamp!", memo: "📌 Could you tell me + normal word order · Dear Sir or Madam → Yours faithfully", tasks: [
+      { t: "fill", who: OF, say: "Don't shout „Where is the embassy?“ at me! Ask politely!", task: "Complete the polite question.", taskDe: "Ergänze die höfliche Frage.", q: "Could you tell me ___?", a: ["where the embassy is"], w: 300,
+        check: g => /is the embassy/.test(g) ? "Word order! <b>… where the embassy is</b> – normale Satzstellung." : null },
+      { t: "order", task: "Build a polite question.", taskDe: "Wäre es möglich, das Visum bis Freitag zu bekommen?", words: ["Would", "it", "be", "possible", "to", "get", "the", "visa", "by", "Friday?"], a: "Would it be possible to get the visa by Friday?" },
+      { t: "choice", task: "You write to the visa office. Your e-mail starts with „Dear Sir or Madam,“. How do you end it?", taskDe: "Wie beendest du die E-Mail?", opts: ["Yours faithfully,", "Love,", "See you soon!"], a: "Yours faithfully,", hint: "Dear Sir or Madam → <b>Yours faithfully,</b>" },
+      { t: "choice", who: OF, q: "Holi, the festival of ___, is celebrated in spring.", opts: ["colours", "lights", "music"], a: "colours", hint: "Holi = the festival of <b>colours</b> (SB p. 30)." },
+      { t: "choice", who: OF, q: "In 1947 India became ___.", opts: ["independent", "a British colony", "the biggest country in the world"], a: "independent", hint: "Gandhi led India to <b>independence</b> in 1947 (SB p. 31)." },
+      { t: "error", task: "Find the mistake and correct it.", taskDe: "Finde den Fehler.", words: ["If", "you", "forget", "your", "passport,", "you", "would", "miss", "your", "flight."], bad: 6, fix: "will", opts: ["will", "had", "are"], hint: "forget (present) → type I → <b>will</b> miss." } ] }
+  ].map((s, i) => Object.assign(s, { intro: `<div class="who"><div class="face">🧔🏽‍♂️</div><div><b class="n">Officer Stampwala</b>${LINES[i]}</div></div>` })),
+  onMistake: S => { S.data.pm = S.data.pm || {}; S.data.pm[S.stage] = (S.data.pm[S.stage] || 0) + 1; S.data.pile = (S.data.pile || 0) + 1; const b = document.querySelector(".office .boss"); if (b) b.classList.add("rage");
+    const p = document.querySelector(".office .pile"); if (p) p.insertAdjacentHTML("beforeend", "<i></i>"); },
+  onSolve: S => { const b = document.querySelector(".office .boss"); if (b) { b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit"); } const i = document.querySelector(".office .bar .b i"); if (i) i.style.width = Math.round(S.solved / S.total * 100) + "%"; },
+  scene: S => { const h = Math.max(0, 5 - ((S.data.pm && S.data.pm[S.stage]) || 0)), pile = Math.min(14, S.data.pile || 0);
+    return `<div class="office"><div class="sign">🛂 VISA OFFICE · EMBASSY OF INDIA</div>
+      <div class="bar"><div class="nm">${"❤️".repeat(h)}${"🖤".repeat(5 - h)}</div><div class="nm" style="margin-top:4px">VISA APPROVAL</div><div class="b"><i style="width:${S.done ? 100 : Math.round(S.solved / S.total * 100)}%"></i></div></div>
+      <div class="hero">${E8.myAvatar()}</div><div class="pile">${"<i></i>".repeat(pile)}</div><div class="boss">${S.done ? "😄" : "🧔🏽‍♂️"}</div>
+      ${S.done ? `<div class="stamp">APPROVED</div>` : `<div class="say">${LINES[Math.min(S.stage, 2)]}</div>`}
+      <div class="ph">${S.done ? "✅ VISA APPROVED" : ["PHASE 1", "PHASE 2", "FINAL PHASE"][S.stage] || ""}</div></div>`; },
+  outro: `<div style="font-size:64px">🛂✅✈️</div><h1>VISA APPROVED!</h1><p>Officer Stampwala smiles for the first time today: "Excellent. Have a wonderful time in India!" – You are ready for India … and for the test! 💪</p>`
+};
+/* Freischaltung: erst Exam Check + mindestens ein Trainingsspiel (nur mit Login prüfbar) */
+const se = E8.getSession(), st = se && se.state ? se.state.stars || {} : null;
+const okCheck = !st || st["exam-check"], okTrain = !st || TRAIN.some(g => st[g]);
+if (okCheck && okTrain) JUEGO.start(cfg);
+else document.getElementById("app").innerHTML = `<div class="panel lock" style="background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--txt);font-family:-apple-system,Arial,sans-serif">
+  <a href="./" style="color:var(--muted);text-decoration:none">← All games</a>
+  <div style="text-align:center;font-size:70px">🧔🏽‍♂️🔒</div><h1 style="text-align:center">Not so fast!</h1>
+  <p style="text-align:center">Officer Stampwala only sees people who are well prepared. <span style="color:var(--muted);font-style:italic">– Erst vorbereiten, dann kommt der Boss.</span></p>
+  <div class="st">${okCheck ? "✅" : "⬜"} <b>1. The Application Test</b><a class="btn" style="color:var(--txt);border:2px solid var(--line);border-radius:12px;padding:8px 14px" href="exam-check.html">📋 Play</a></div>
+  <div class="st">${okTrain ? "✅" : "⬜"} <b>2. At least one training game</b><a class="btn" style="color:var(--txt);border:2px solid var(--line);border-radius:12px;padding:8px 14px" href="./">🎮 Choose</a></div></div>`;
+</script>
+</body>
+</html>

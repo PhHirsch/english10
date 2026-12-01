@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#3a2a6a 0%,#0a0618 65%);color:#fff;font-family:Inter,Arial,sans-serif;overflow:hidden}
+  body:before{content:"";position:fixed;inset:-50%;background:repeating-conic-gradient(from 0deg,#ffffff06 0 8deg,transparent 8deg 20deg);animation:rot 60s linear infinite;pointer-events:none}
+  @keyframes rot{to{transform:rotate(360deg)}}
+  main{position:relative;max-width:1280px;margin:0 auto;padding:2.2vh 3vw}
+  .hd{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  h1{font-family:Anton,Impact,sans-serif;font-size:6vh;margin:0;letter-spacing:.03em;line-height:1}
+  h1 .live{display:inline-block;background:#ff2a4a;color:#fff;font-family:Inter,Arial;font-weight:900;font-size:2.2vh;padding:.5vh 1.2vh;border-radius:8px;vertical-align:middle;margin-left:1vw;animation:bl 1.4s infinite}
+  @keyframes bl{50%{opacity:.45}}
+  .sub{color:#c8b8ff;font-size:2.2vh;margin-top:.6vh}
+  .clock{text-align:right;font-family:Anton,Impact;font-size:5vh;color:#ffd23a;line-height:1}
+  .clock small{display:block;font-family:Inter;font-size:1.8vh;color:#c8b8ff}
+  .board{display:grid;gap:1.6vh;margin-top:3vh}
+  .row{display:grid;grid-template-columns:9vh 11vh 1fr auto;align-items:center;gap:2vw;background:linear-gradient(90deg,#ffffff14,#ffffff06);border:1px solid #ffffff22;border-radius:2vh;padding:1.2vh 2.4vw;transition:transform .6s,box-shadow .6s}
+  .row.r1{background:linear-gradient(90deg,#ffd23a40,#ffffff08);border-color:#ffd23a;box-shadow:0 0 4vh #ffd23a33}
+  .row.r2{border-color:#d8e0f0} .row.r3{border-color:#e0904a}
+  .row.up{animation:up 1.2s}
+  @keyframes up{0%{transform:scale(1.06);box-shadow:0 0 6vh #7ef0a0}100%{transform:scale(1)}}
+  .rk{font-family:Anton,Impact;font-size:6vh;text-align:center;line-height:1}
+  .r1 .rk{color:#ffd23a} .r2 .rk{color:#e0e8f8} .r3 .rk{color:#f0a060}
+  .av{width:11vh;height:11vh;border-radius:50%;overflow:hidden;background:#fff;border:.5vh solid #ffffff55}
+  .r1 .av{border-color:#ffd23a}
+  .av svg{width:100%;height:100%}
+  .nm{font-family:Anton,Impact;font-size:5vh;letter-spacing:.03em}
+  .nm small{display:block;font-family:Inter;font-size:1.9vh;color:#c8b8ff;letter-spacing:0}
+  .pt{font-family:Anton,Impact;font-size:6vh;color:#ffd23a;white-space:nowrap}
+  .empty{text-align:center;font-size:3vh;color:#c8b8ff;margin-top:12vh}
+  .ft{display:flex;justify-content:space-between;align-items:center;margin-top:3vh;gap:2vw}
+  .team{background:#ffffff10;border-radius:2vh;padding:1.4vh 2.4vw;font-size:2.4vh}
+  .team b{font-family:Anton,Impact;font-size:4.4vh;color:#7ef0a0;margin:0 .6vw}
+  .rules{font-size:1.8vh;color:#c8b8ff;text-align:right}
+  .setup{max-width:640px;margin:10vh auto;background:#17112e;border:1px solid #3a2a6a;border-radius:18px;padding:26px;font-size:18px}
+  .setup label{display:block;margin:12px 0 4px;color:#c8b8ff}
+  .setup input{font-size:22px;padding:8px 12px;border-radius:10px;border:2px solid #7a5aff;background:#0a0618;color:#fff}
+  .setup button{margin-top:18px;font-size:22px;padding:12px 22px;border-radius:12px;border:0;background:#ffd23a;color:#2a1a00;font-weight:900;cursor:pointer}
+  .err{color:#ffcf3a;font-size:1.8vh;text-align:center;margin-top:1vh}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="game.js?v=13"></script>
+<script>
+/* Live-Highscore für eine Stunde: live.html?from=<ms>&to=<ms>  (ohne Parameter: Einstellungsseite) */
+const GAMES = ["exam-check", "bazaar", "company-spy", "polite", "night-train", "visa-officer"], DOUBLE = ["visa-officer"];
+const $ = id => document.getElementById(id), P = new URLSearchParams(location.search);
+const FROM = +P.get("from"), TO = +P.get("to");
+let LAST = {}, TIMER = null;
+const hm = d => new Date(d).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+
+function setup() {
+  const now = new Date(), pad = n => String(n).padStart(2, "0");
+  $("app").innerHTML = `<div class="setup"><h1 style="font-size:40px">🏆 Live highscore</h1>
+    <p>Für den Beamer: zeigt die Top 5 (nur Nummern) aus den Spielen der Prüfungsvorbereitung. Gezählt werden nur Ergebnisse aus dem Zeitfenster.</p>
+    <label>Beginn der Stunde</label><input type="time" id="f" value="${pad(now.getHours())}:${pad(now.getMinutes())}">
+    <label>Dauer (Minuten)</label><input type="number" id="d" value="90" min="10" max="240" style="width:120px">
+    <br><button id="go">▶ Start</button>
+    <p style="color:#c8b8ff;font-size:15px;margin-top:18px">Punkte = beste Sterne pro Spiel (Exam Check, 4 Trainingsspiele, Visa Officer ×2). Der Link bleibt gültig – du kannst die Seite neu laden.</p></div>`;
+  $("go").onclick = () => { const [h, m] = $("f").value.split(":").map(Number), s = new Date(); s.setHours(h, m, 0, 0);
+    location.search = `?from=${s.getTime()}&to=${s.getTime() + (+$("d").value || 90) * 60000}`; };
+}
+function draw(r) {
+  const t = r.top || [], now = Date.now(), left = Math.max(0, TO - now);
+  const clock = now < FROM ? `starts ${hm(FROM)}` : left ? `${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, "0")}` : "FINISHED";
+  $("app").innerHTML = `<div class="hd"><div><h1>EXAM PREP<span class="live">${left && now >= FROM ? "● LIVE" : "■ END"}</span></h1><div class="sub">The Hirsch Games · English 10 · Unit 2 · ${hm(FROM)}–${hm(TO)}</div></div>
+      <div class="clock" id="clk">${clock}<small>${left && now >= FROM ? "time left" : ""}</small></div></div>
+    ${t.length ? `<div class="board">${t.map((x, i) => `<div class="row r${i + 1} ${LAST[x.nr] !== undefined && LAST[x.nr] > i ? "up" : ""}"><div class="rk">${i + 1}</div><div class="av">${E8.avatarSVG(x.eq)}</div>
+        <div class="nm">PLAYER #${x.nr}<small>${x.games} game${x.games === 1 ? "" : "s"} played</small></div><div class="pt">${x.pts} ★</div></div>`).join("")}</div>`
+      : `<div class="empty">⏳ Waiting for the first results …<br><span style="font-size:2.2vh">Wir warten auf die ersten Ergebnisse.</span></div>`}
+    <div class="ft"><div class="team">🌟 Our stars today:<b>${r.stars || 0}</b> · 🎮 players:<b>${r.players || 0}</b></div>
+      <div class="rules">★ = your best stars in each game<br>🛂 Visa Officer counts double!</div></div><div class="err" id="err"></div>`;
+  LAST = {}; t.forEach((x, i) => LAST[x.nr] = i);
+}
+async function poll() {
+  const r = await E8.api("live", { from: FROM, to: TO, games: GAMES, double: DOUBLE });
+  if (r && r.ok) draw(r.live); else if ($("err")) $("err").textContent = "⚠️ No connection – trying again …"; else draw({ top: [] });
+}
+if (!FROM || !TO) setup();
+else { draw({ top: [] }); poll(); TIMER = setInterval(poll, 20000);
+  setInterval(() => { const c = $("clk"); if (!c) return; const now = Date.now(), left = Math.max(0, TO - now);
+    c.innerHTML = now < FROM ? `starts ${hm(FROM)}` : left ? `${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, "0")}<small>time left</small>` : "FINISHED"; }, 1000); }
+</script>
+</body>
+</html>

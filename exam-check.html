@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>The Application Test · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:radial-gradient(ellipse at 50% 0%,#0f3a3a 0%,#041414 70%);--panel:#0a2424;--txt:#eafffb;--muted:#9fd0c8;--line:#1e4a46;--btn:#0e2e2c;--accent:#2ee6c2;--accentTxt:#032a24;--accent2:#9ff5e4;--bubble:#0f3330;--input:#051816;--ok:#7ef0a0;--bad:#ffcf3a}
+  .desk{position:relative;height:178px;overflow:hidden;border-radius:14px 14px 0 0;background:linear-gradient(#134a46,#0a2a28)}
+  .desk .form{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:210px;height:150px;background:#f4fbf9;border-radius:6px;box-shadow:0 6px 20px #0008;padding:8px 12px;color:#123;font-family:Menlo,Consolas,monospace;font-size:11px}
+  .desk .form b{display:block;font-size:12px;letter-spacing:.06em;margin-bottom:4px}
+  .desk .form .ln{display:flex;justify-content:space-between;border-bottom:1px dashed #9bb;padding:2px 0}
+  .desk .me{position:absolute;left:5%;bottom:16px;width:72px;height:72px;border-radius:50%;overflow:hidden;border:3px solid #2ee6c2;background:#fff}
+  .desk .rao{position:absolute;right:6%;bottom:14px;font-size:64px;line-height:1}
+  .lights{display:grid;gap:10px;margin:14px 0;text-align:left}
+  .lights .l{display:flex;align-items:center;gap:12px;background:var(--bubble);border-radius:12px;padding:10px 14px}
+  .lights .l .dot{font-size:30px}
+  .lights .l a{margin-left:auto}
+  a.btn{text-decoration:none;display:inline-block}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="game.js?v=13"></script>
+<script src="juego.js?v=2"></script>
+<script src="ifhelp.js?v=1"></script>
+<script>
+const F = IFH.F;
+const RAO = { face: "👩🏽‍💼", name: "Ms Rao (Helping Hands India)" };
+const lev = (a, b) => { const m = []; for (let i = 0; i <= a.length; i++) { m[i] = [i]; for (let j = 1; j <= b.length; j++) m[i][j] = i ? Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; } return m[a.length][b.length]; };
+const spell = list => g => list.split("|").some(w => lev(g, w.toLowerCase()) <= 2) ? "Almost! Check the spelling. – Fast! Achte auf die Rechtschreibung." : null;
+const D = (def, a, area, pista) => ({ t: "type", area, task: "Which word is it?", taskDe: "Welches Wort ist gemeint?", q: def, a, ph: "type the word …", check: spell(a), pista });
+const L = (q, a, area) => ({ t: "fill", area, q, a: [a], w: 170, check: g => spell(a)(g) || "Look at the first letter and the context. – Achte auf den Anfangsbuchstaben und den Zusammenhang." });
+const AREAS = {
+  voc: { n: "Words & definitions", de: "Vokabeln (Definitionen)", game: "bazaar.html", g: "🛍️ Bazaar Riddles" },
+  gap: { n: "Texts with first letters", de: "Lückentext mit Anfangsbuchstaben", game: "company-spy.html", g: "🕵️ Company Spy" },
+  if: { n: "If-sentences (type I + II)", de: "If-Sätze Typ I und II", game: "night-train.html", g: "🚂 Night Train to Jaipur" },
+  pol: { n: "Polite questions & e-mails", de: "Höfliche Fragen und E-Mail", game: "polite.html", g: "✉️ Polite or Not?" }
+};
+const cfg = {
+  id: "exam-check", key: "e10-exam-check", icon: "📋", topic: "Exam check · Unit 2", title: "The Application Test", noHard: true,
+  intro: `<p>You want to work as a <b>volunteer in India</b>. Ms Rao from the organisation <b>Helping Hands India</b> has one last test for you before she sends your papers to the embassy.</p>
+    <p>12 tasks – just like in the test. At the end you will see <b>what you can already do</b> and <b>what you should train next</b>.</p>
+    <p class="de">12 Aufgaben wie in der Klassenarbeit. Am Ende siehst du mit einer Ampel, was du schon kannst und was du noch üben solltest.</p>`,
+  goLabel: "📋 Start the test", time: "approx. 8 minutes", rulesLabel: "If clauses", rules: IFH.RULES,
+  stages: [
+    { label: "Part 1", title: "Words & definitions", intro: `<div class="who"><div class="face">👩🏽‍💼</div><div><b class="n">Ms Rao</b>First, some words you will need in India. Read the explanation and type the word.<div class="de">Lies die Erklärung und tippe das Wort.</div></div></div>`, tasks: [
+      D("an injection that protects you against a disease", "vaccination", "voc", "It starts with v… – an injection = eine Spritze."),
+      D("a small hotel or a family home where travellers can stay for a few nights", "guest house|guesthouse", "voc", "Two words: g… h…"),
+      D("money that you spend on something, for example on travelling", "expense|expenses", "voc", "It starts with ex…") ] },
+    { label: "Part 2", title: "A text with first letters", intro: `<div class="who"><div class="face">👩🏽‍💼</div><div><b class="n">Ms Rao</b>Our sponsor is a logistics company. Complete the text about it – the first letter is given.<div class="de">Ergänze die Wörter. Der erste Buchstabe ist vorgegeben – du kannst das ganze Wort oder nur den Rest tippen.</div></div></div>`, tasks: [
+      L("Raw materials are s___ to India by ship.", "hipped|shipped", "gap"),
+      L("In a big factory near Pune, the parts are a___ into machines.", "ssembled|assembled", "gap"),
+      L("The finished machines are stored in a w___ until they are sold.", "arehouse|warehouse", "gap") ].map(t => Object.assign(t, { area: "gap" })) },
+    { label: "Part 3", title: "If-sentences", intro: `<div class="who"><div class="face">👩🏽‍💼</div><div><b class="n">Ms Rao</b>Now tell me about your plans and dreams. Use the verbs in brackets.<div class="de">Setze die Verben in der richtigen Form ein: Typ I oder Typ II?</div></div></div>`, tasks: [
+      F(1, "If you ___ at the orphanage, the kids ___ a lot of English.", ["help", "learn"], ["help", "will learn|'ll learn"]),
+      F(2, "If I ___ more money, I ___ for six months.", ["have", "stay"], ["had", "would stay|'d stay"]),
+      F(2, "We ___ to Goa if the flights ___ so expensive.", ["go", "not be"], ["would go|'d go", "weren't|wasn't|were not|was not"]) ].map(t => Object.assign(t, { area: "if" })) },
+    { label: "Part 4", title: "A polite e-mail", intro: `<div class="who"><div class="face">👩🏽‍💼</div><div><b class="n">Ms Rao</b>Finally: you will write e-mails to project partners. They must be polite and formal!<div class="de">E-Mails an Organisationen müssen höflich und formell sein.</div></div></div>`, tasks: [
+      { t: "choice", area: "pol", task: "You don't know the person you write to. How do you start your e-mail?", taskDe: "Wie beginnst du eine formelle E-Mail?", opts: ["Dear Sir or Madam,", "Hi guys,", "Hello you,"], a: "Dear Sir or Madam,", hint: "Formal e-mail to a person you don't know → <b>Dear Sir or Madam,</b>" },
+      { t: "choice", area: "pol", task: "Which question is best for a formal e-mail?", taskDe: "Welche Frage passt am besten in eine formelle E-Mail?", opts: ["Could you tell me how much the project costs?", "How much does it cost???", "Tell me the price, please."], a: "Could you tell me how much the project costs?", hint: "Polite: <b>Could you tell me …?</b> – and then normal word order: how much the project costs." },
+      { t: "order", area: "pol", task: "Put the words in the right order.", taskDe: "Ich habe mich gefragt, ob ich meinen eigenen Laptop mitbringen könnte.", words: ["I", "was", "wondering", "if", "I", "could", "bring", "my", "own", "laptop."], a: "I was wondering if I could bring my own laptop." } ] }
+  ],
+  scene: S => `<div class="desk"><div class="me">${E8.myAvatar()}</div><div class="form"><b>📋 APPLICATION · HELPING HANDS</b>
+      ${["Words", "Text", "If-sentences", "E-mail"].map((n, i) => `<div class="ln"><span>${n}</span><span>${S.done || i < S.stage ? "✔" : i === S.stage ? "…" : "–"}</span></div>`).join("")}</div><div class="rao">👩🏽‍💼</div></div>`,
+  get outro() {
+    const S = JUEGO.S, miss = { voc: 0, gap: 0, if: 0, pol: 0 };
+    (S.wrong || []).forEach(id => { const [s, t] = id.split("-").map(Number); const a = cfg.stages[s].tasks[t].area; miss[a]++; });
+    const lamp = m => m === 0 ? ["🟢", "You can do this! – Das kannst du schon."] : m === 1 ? ["🟡", "Nearly there. Train a bit. – Fast. Übe noch etwas."] : ["🔴", "Train this first! – Das solltest du zuerst üben."];
+    const order = Object.keys(AREAS).sort((a, b) => miss[b] - miss[a]);
+    const allGreen = order.every(k => miss[k] === 0);
+    return `<div style="font-size:56px">📋✅</div><h1>Test finished!</h1><p>Ms Rao has checked your answers. Here is your result:<span class="de"> – Deine Ampel:</span></p>
+      <div class="lights">${order.map(k => { const l = lamp(miss[k]); return `<div class="l"><span class="dot">${l[0]}</span><span><b>${AREAS[k].n}</b><br><span class="de">${AREAS[k].de} · ${l[1]}</span></span><a class="btn ${miss[k] ? "primary" : ""}" href="${AREAS[k].game}">${AREAS[k].g}</a></div>`; }).join("")}</div>
+      <div class="rule">${allGreen ? "🌟 Everything is green! Pick any training game – or go straight to the <b>🛂 Visa Officer</b>." : `👉 <b>Train here next:</b> ${AREAS[order[0]].g}. Then play a second game – and after that the <b>🛂 Visa Officer</b> is waiting for you.`}
+      <div class="de">${allGreen ? "Alles grün! Such dir ein Spiel aus oder kämpfe direkt gegen den Visa Officer." : "Fang mit dem Spiel ganz oben an. Danach ein zweites Spiel – dann wartet der Visa Officer."}</div></div>
+      <p><a class="btn primary" href="visa-officer.html">🛂 Visa Officer</a></p>`;
+  }
+};
+JUEGO.start(cfg);
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Polite or Not? · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:radial-gradient(ellipse at 50% 0%,#3a2a6a 0%,#0c0820 70%);--panel:#18123a;--txt:#f3f0ff;--muted:#bcb0e8;--line:#34286a;--btn:#211852;--accent:#a07aff;--accentTxt:#fff;--accent2:#d8c8ff;--bubble:#241c58;--input:#0a0620;--ok:#7ef0a0;--bad:#ffcf3a}
+  .inbox{position:relative;height:160px;overflow:hidden;border-radius:14px 14px 0 0;background:linear-gradient(#20184a,#120c30)}
+  .inbox .me{position:absolute;left:5%;bottom:16px;width:76px;height:76px;border-radius:50%;overflow:hidden;border:3px solid #a07aff;background:#fff}
+  .inbox .mail{position:absolute;top:22px;width:46px;height:32px;background:#fff;border-radius:4px;transition:all .6s}
+  .inbox .mail:after{content:"";position:absolute;left:0;right:0;top:0;border:23px solid transparent;border-top:16px solid #d8c8ff;border-bottom:0}
+  .inbox .mail.sent{background:#7ef0a0}
+  .inbox .lbl{position:absolute;right:5%;bottom:14px;background:#000a;color:#d8c8ff;border-radius:10px;padding:6px 12px;font-family:Menlo,Consolas,monospace;font-size:13px}
+  .mailbox{background:#fff;color:#222;border-radius:10px;padding:12px 16px;margin:10px 0;font-size:17px;line-height:1.5;font-family:Georgia,serif}
+  .mailbox .h{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.08em;color:#777;text-transform:uppercase}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="game.js?v=13"></script>
+<script src="juego.js?v=2"></script>
+<script>
+const JAKE = { face: "🧑🏼‍🦱", name: "Jake (new volunteer)" }, RAO = { face: "👩🏽‍💼", name: "Ms Rao" };
+const MAIL = t => `<div class="mailbox"><div class="h">✉️ Jake's draft</div>${t}</div>`;
+const WO = "Word order! After <b>Could you tell me …</b> the sentence goes on like a normal statement: <b>… how long the project is</b> (not: is the project). – Nach „Could you tell me“ normale Satzstellung, ohne do/does.";
+/* indirekte Frage eintippen */
+const IQ = (orig, q, a, bad) => ({ t: "fill", say: MAIL("„" + orig + "“"), task: "Make Jake's question polite. Complete the sentence.", taskDe: "Mach Jakes Frage höflich. Ergänze den Satz.", q, a: [a], w: 330,
+  check: g => (bad && bad.test(g)) ? WO : null, pista: "Normal word order (subject + verb) and no do / does. – Normale Satzstellung, kein do/does." });
+JUEGO.start({
+  id: "polite", key: "e10-polite", icon: "✉️", topic: "Writing training · e-mail enquiry", title: "Polite or Not?",
+  intro: `<p>You are now working in the office of <b>Helping Hands India</b>. Your job: check e-mails before they are sent to project partners.</p>
+    <p>The problem: the new volunteer, <b>Jake</b>, writes e-mails like text messages to his friends. 😬 Help him to write <b>polite, formal e-mails</b> – just like your e-mail enquiry in the test!</p>
+    <p class="de">Jake schreibt viel zu locker. Mach seine E-Mails höflich und formell – genau das brauchst du für das Writing in der Klassenarbeit (SB p. 35, „Writing skills“).</p>`,
+  goLabel: "✉️ Open the inbox", time: "approx. 8–10 minutes", rulesLabel: "Formal e-mails",
+  rules: `<h2>A formal e-mail enquiry</h2>
+    <div class="rule"><b>Start:</b> Dear Sir or Madam, / Dear Ms Rao,<br><b>Reason:</b> I am writing to ask about … / I am interested in …</div>
+    <div class="rule"><b>Polite questions:</b> I was wondering if … · Could you tell me …? · Would it be possible to …? · Would I have to …? · On the question of …<br>
+      ⚠️ <b>Could you tell me</b> + normal word order: <span class="ex">Could you tell me where the guest house is? (not: where is the guest house)</span></div>
+    <div class="rule"><b>End:</b> I look forward to hearing from you. · Yours faithfully, (Dear Sir or Madam) / Yours sincerely, (Dear Ms Rao)</div>
+    <div class="rule">No short forms (I'm → I am), no emojis, no "Hi guys". <span class="de">Keine Kurzformen, keine Emojis.</span></div>`,
+  stages: [
+    { label: "Mail 1", title: "Formal or not?", intro: `<div class="who"><div class="face">👩🏽‍💼</div><div><b class="n">Ms Rao</b>Look at Jake's sentences. Which ones can we use in an e-mail to a project partner?<div class="de">Was passt in eine formelle E-Mail, was nicht?</div></div></div>`, tasks: [
+      { t: "sort", task: "Sort Jake's phrases.", taskDe: "Formell oder zu locker?", buckets: ["✔ OK for a formal e-mail", "✘ Too informal"],
+        items: [["Dear Sir or Madam,", 0], ["I am writing to ask about …", 0], ["I look forward to hearing from you.", 0], ["Yours faithfully,", 0], ["Could you tell me …?", 0], ["Hey guys!!!", 1], ["Gimme the infos.", 1], ["What's up?", 1], ["See ya! 😎", 1], ["Cheers, Jake", 1]],
+        why: { 0: "This is polite and formal – we can use it! – Das ist formell.", 1: "This is too informal for an e-mail to an organisation. – Zu locker." } },
+      { t: "choice", say: MAIL("Dear Ms Rao,<br>… <br><b>___</b><br>Jake"), task: "Which ending is right?", taskDe: "Welcher Schluss passt?", opts: ["Yours sincerely,", "Love,", "Bye bye,"], a: "Yours sincerely,", hint: "We know her name (Dear Ms Rao) → <b>Yours sincerely,</b> – With 'Dear Sir or Madam' → Yours faithfully." },
+      { t: "choice", task: "Jake wants to start his e-mail. Which sentence is best?", taskDe: "Welcher Einstieg passt am besten?", opts: ["I am writing because I am interested in your teaching project.", "Yo, your project looks cool.", "I want infos about the project now."], a: "I am writing because I am interested in your teaching project.", hint: "Say why you are writing – politely: <b>I am writing because …</b>" } ] },
+    { label: "Mail 2", title: "Polite questions", intro: `<div class="who"><div class="face">🧑🏼‍🦱</div><div><b class="n">Jake</b>Okay, okay … but how do I ask questions without sounding rude?<div class="de">Wie fragt man höflich?</div></div></div>`, tasks: [
+      { t: "order", task: "Build a polite question.", taskDe: "Könnten Sie mir sagen, wie viel die Flüge kosten?", words: ["Could", "you", "tell", "me", "how", "much", "the", "flights", "cost?"], a: "Could you tell me how much the flights cost?" },
+      { t: "order", task: "Build a polite question.", taskDe: "Ich habe mich gefragt, ob ich mir ein Zimmer mit einem Freund teilen könnte.", words: ["I", "was", "wondering", "if", "I", "could", "share", "a", "room", "with", "a", "friend."], a: "I was wondering if I could share a room with a friend." },
+      { t: "order", task: "Build a polite question.", taskDe: "Wäre es möglich, sechs Wochen zu bleiben?", words: ["Would", "it", "be", "possible", "to", "stay", "for", "six", "weeks?"], a: "Would it be possible to stay for six weeks?" },
+      { t: "choice", q: "Could you tell me where the guest house ___?", opts: ["is", "is it", "does it be"], a: "is", hint: WO.replace("how long the project is", "where the guest house is").replace("is the project", "is the guest house") },
+      { t: "choice", q: "Could you tell me when ___?", opts: ["the project starts", "does the project start", "starts the project"], a: "the project starts", hint: "No <b>do / does</b> after Could you tell me: <b>… when the project starts</b>. – Kein do/does!" } ] },
+    { label: "Mail 3", title: "Jake's enquiry", intro: `<div class="who"><div class="face">👩🏽‍💼</div><div><b class="n">Ms Rao</b>Now Jake has written his enquiry to the elephant project. Let's fix it together and send it!<div class="de">Verbessere Jakes Fragen und bring die E-Mail in die richtige Reihenfolge.</div></div></div>`, tasks: [
+      IQ("How long is the project?", "Could you tell me ___?", "how long the project is", /is the project/),
+      IQ("Where is the accommodation?", "Could you tell me ___?", "where the accommodation is", /is the accommodation/),
+      IQ("How much do I have to pay?", "Could you tell me ___?", "how much i have to pay|how much i would have to pay", /do i have/),
+      { t: "fill", say: MAIL("„Can I bring my guitar?“"), task: "Make Jake's question polite.", taskDe: "Mach Jakes Frage höflich.", q: "I was wondering if ___.", a: ["i could bring my guitar|i can bring my guitar"], w: 300,
+        check: g => /could i|can i/.test(g) ? "Normal word order after <b>if</b>: <b>… if I could bring …</b> – Nach if normale Satzstellung." : null },
+      { t: "order", task: "Put Jake's e-mail in the right order.", taskDe: "Bringe die Teile der E-Mail in die richtige Reihenfolge.",
+        words: ["Subject: Volunteering at the Elephant Village", "Dear Sir or Madam,", "I am writing because I am interested in your elephant project.", "Could you tell me how long the project is?", "I look forward to hearing from you.", "Yours faithfully,", "Jake Miller"],
+        a: "Subject: Volunteering at the Elephant Village Dear Sir or Madam, I am writing because I am interested in your elephant project. Could you tell me how long the project is? I look forward to hearing from you. Yours faithfully, Jake Miller" } ] }
+  ],
+  scene: S => `<div class="inbox"><div class="me">${E8.myAvatar()}</div>${[0, 1, 2].map(i => `<div class="mail ${S.done || i < S.stage ? "sent" : ""}" style="left:${S.done || i < S.stage ? 62 + i * 10 : 30 + i * 9}%;${S.done || i < S.stage ? "top:20px" : "top:60px"}"></div>`).join("")}<div class="lbl">📤 SENT: ${S.done ? 3 : S.stage} / 3</div></div>`,
+  outro: `<div style="font-size:64px">✉️📤🐘</div><h1>All e-mails sent!</h1><p>Two days later the Elephant Village answers: "Dear Jake, thank you for your polite e-mail …" 😄 Jake says: "Thanks, I owe you one!"</p>`
+});
+</script>
+</body>
+</html>

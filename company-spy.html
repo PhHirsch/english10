@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Company Spy · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:radial-gradient(ellipse at 50% 0%,#1a2a5a 0%,#050a1a 70%);--panel:#0c1430;--txt:#eef3ff;--muted:#a8b8e0;--line:#24346a;--btn:#121e44;--accent:#4f8bff;--accentTxt:#fff;--accent2:#b8ceff;--bubble:#14214a;--input:#060c20;--ok:#7ef0a0;--bad:#ffcf3a}
+  .hq{position:relative;height:160px;overflow:hidden;border-radius:14px 14px 0 0;background:linear-gradient(#0a1230,#16245a)}
+  .hq .scr{position:absolute;right:5%;top:16px;width:52%;height:126px;background:#020818;border:2px solid #4f8bff;border-radius:8px;padding:8px 10px;font-family:Menlo,Consolas,monospace;font-size:12px;color:#7ef0ff;line-height:1.5}
+  .hq .scr .f{display:flex;justify-content:space-between}
+  .hq .me{position:absolute;left:5%;bottom:16px;width:76px;height:76px;border-radius:50%;overflow:hidden;border:3px solid #4f8bff;background:#fff}
+  .hq .mg{position:absolute;left:24%;bottom:22px;font-size:40px;animation:sp 3s ease-in-out infinite}
+  @keyframes sp{50%{transform:translateX(10px) rotate(8deg)}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="game.js?v=13"></script>
+<script src="juego.js?v=2"></script>
+<script>
+const RAO = { face: "👩🏽‍💼", name: "Ms Rao (Helping Hands India)" };
+const lev = (a, b) => { const m = []; for (let i = 0; i <= a.length; i++) { m[i] = [i]; for (let j = 1; j <= b.length; j++) m[i][j] = i ? Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; } return m[a.length][b.length]; };
+/* G("Kerala Spice House was f___ in 1998 …", "ounded|founded", "Hinweis") – erster Buchstabe steht vor der Lücke */
+const G = (q, a, pista, form) => ({ t: "fill", q, a: [a], w: 160, pista,
+  check: g => a.split("|").some(w => lev(g, w) <= 2) ? (form || "Almost! Check the spelling or the form (-s, -ed …). – Fast! Prüfe Rechtschreibung und Form.") : "Look at the first letter and the context. – Achte auf den Anfangsbuchstaben und den Zusammenhang." });
+const FILE = (name, city, logo) => `<div class="read" style="background:#f2f6ff;color:#102040;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:17px"><b>${logo} ${name}</b> · ${city}</div>`;
+JUEGO.start({
+  id: "company-spy", key: "e10-company-spy", icon: "🕵️", topic: "Vocabulary training · texts with first letters", title: "Company Spy",
+  intro: `<p><b>Helping Hands India</b> needs a sponsor – a company that pays for new schools. Ms Rao asks you to <b>research three Indian companies</b> secretly.</p>
+    <p>But the company files are damaged: <b>words are missing</b>. Only the <b>first letter</b> is left. Complete the files – then decide which company you would recommend.</p>
+    <p class="de">Wie in der Klassenarbeit: Ergänze die Wörter, der erste Buchstabe ist vorgegeben. Du kannst das ganze Wort oder nur den Rest tippen. Achte auf die Form (-s, -ed …).</p>`,
+  goLabel: "🕵️ Open the first file", time: "approx. 8–10 minutes", rulesLabel: "Tips",
+  rules: `<h2>How to fill the gaps</h2><div class="rule">1. Read the <b>whole sentence</b> first.<br>2. Which word fits? Look at the <b>first letter</b>.<br>3. Check the <b>form</b>: plural <b>-s</b>? past / passive <b>-ed</b>? he/she/it <b>-s</b>?<span class="ex"> The parts are assembl<b>ed</b>. · The company export<b>s</b> spices.</span></div>`,
+  stages: [
+    { label: "File 1", title: "Kerala Spice House", intro: FILE("Kerala Spice House", "Kochi", "🌶️") + `<div class="who"><div class="face">👩🏽‍💼</div><div><b class="n">Ms Rao</b>A family company that sells spices. Let's see what you can find out.</div></div>`, tasks: [
+      G("Kerala Spice House was f___ in 1998 by two sisters.", "ounded|founded", "f… = gegründet. Past + passive → -ed."),
+      G("Today the company e___ spices to more than 40 countries.", "xports|exports", "e… = exportiert. he/she/it → -s!"),
+      G("The spices are p___ in small paper bags.", "acked|packed", "p… = verpackt."),
+      G("They are stored in a big w___ near the port.", "arehouse|warehouse", "w… = Lagerhalle."),
+      G("The company has 300 e___, most of them women from the region.", "mployees|employees", "e… = Mitarbeiter. Plural!") ] },
+    { label: "File 2", title: "SkyCart", intro: FILE("SkyCart", "Bangalore", "📦") + `<div class="who"><div class="face">👩🏽‍💼</div><div><b class="n">Ms Rao</b>An online shop for electronics. Very modern – but are they a good partner?</div></div>`, tasks: [
+      G("SkyCart sells e___ goods like cameras and coffee makers.", "lectric|electric|lectrical|electrical|lectronic|electronic", "e… = elektrisch."),
+      G("The r___ materials come from Brazil and China.", "aw|raw", "r… = Roh-."),
+      G("The parts are a___ in a factory near Bangalore.", "ssembled|assembled", "a… = zusammengebaut. Passive → -ed."),
+      G("Every order is d___ to the customer within 24 hours.", "elivered|delivered", "d… = geliefert."),
+      G("The company offers i___ for students who want to work in logistics.", "nternships|internships", "i… = Praktika. Plural!") ] },
+    { label: "File 3", title: "Green Wheels", intro: FILE("Green Wheels", "Jaipur", "🛺") + `<div class="who"><div class="face">👩🏽‍💼</div><div><b class="n">Ms Rao</b>They build electric rickshaws. Interesting!</div></div>`, tasks: [
+      G("Green Wheels takes its r___ for the environment seriously.", "esponsibility|responsibility", "r… = Verantwortung."),
+      G("All workers are paid fair w___ and get free lunch.", "ages|wages", "w… = Löhne."),
+      G("The company has been a___ the 'Clean City' prize three times.", "warded|awarded", "a… = verliehen/ausgezeichnet."),
+      G("It has o___ in Jaipur, Delhi and Mumbai.", "ffices|offices", "o… = Büros, Geschäftsstellen. Plural!"),
+      { t: "sort", task: "Ms Rao wants notes. Sort the facts.", taskDe: "Ordne die Fakten zu – wie in SB p. 37, ex. 2.", buckets: ["What they do", "Company history", "Working conditions"],
+        items: [["build electric rickshaws", 0], ["sell spices", 0], ["founded in 1998", 1], ["opened offices in Delhi in 2015", 1], ["fair wages", 2], ["free lunch for workers", 2]] } ],
+      pick: { intro: `<div class="who"><div class="face">👩🏽‍💼</div><div><b class="n">Ms Rao</b>Before you open the last file: which company do you like best so far?</div></div>`, q: "Which company would you recommend as a sponsor?", qDe: "Welche Firma würdest du als Sponsor empfehlen?",
+        opts: [{ t: "🌶️ Kerala Spice House – a family company with many women workers", intro: "<p>Interesting choice! Let's check the last file anyway.</p>" }, { t: "📦 SkyCart – modern, with internships for students", intro: "<p>Good point – internships are great for young people. Now the last file!</p>" }, { t: "🤷 I need more information first.", intro: "<p>Very professional! Let's read the last file.</p>" }] } }
+  ],
+  scene: S => { const files = ["Kerala Spice House", "SkyCart", "Green Wheels"];
+    return `<div class="hq"><div class="me">${E8.myAvatar()}</div><div class="mg">🔍</div><div class="scr">&gt; HELPING HANDS · SPONSOR SEARCH<br>${files.map((f, i) => `<div class="f"><span>${f}</span><span>${S.done || i < S.stage ? "✔ DONE" : i === S.stage ? "🔓 OPEN" : "🔒 LOCKED"}</span></div>`).join("")}</div></div>`; },
+  outro: `<div style="font-size:64px">🕵️📂✅</div><h1>All files complete!</h1><p>Ms Rao is impressed: "Excellent research! Now we can choose our sponsor."</p>`
+});
+</script>
+</body>
+</html>

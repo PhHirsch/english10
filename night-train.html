@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Night Train to Jaipur · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:radial-gradient(ellipse at 50% 0%,#1a1a4a 0%,#05051a 70%);--panel:#10102e;--txt:#f0f0ff;--muted:#b0b0e0;--line:#2a2a5a;--btn:#16163e;--accent:#ffb02e;--accentTxt:#2a1400;--accent2:#ffd88a;--bubble:#1c1c48;--input:#08081e;--ok:#7ef0a0;--bad:#ff8a5a}
+  .night{position:relative;height:170px;overflow:hidden;border-radius:14px 14px 0 0;background:linear-gradient(#05051a,#1a1a4a 70%,#2a1a3a)}
+  .night .moon{position:absolute;right:8%;top:14px;font-size:30px}
+  .night .star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:tw 2s infinite}
+  @keyframes tw{50%{opacity:.2}}
+  .night .rail{position:absolute;left:4%;right:4%;bottom:40px;border-top:4px solid #6a6a9a}
+  .night .sta{position:absolute;bottom:46px;transform:translateX(-50%);text-align:center;font-size:11px;font-weight:800;color:#b0b0e0;letter-spacing:.03em}
+  .night .sta i{display:block;width:12px;height:12px;border-radius:50%;background:#2a2a5a;border:2px solid #b0b0e0;margin:0 auto 3px}
+  .night .sta.on i{background:#ffb02e;border-color:#ffb02e;box-shadow:0 0 10px #ffb02e}
+  .night .train{position:absolute;bottom:72px;font-size:40px;transform:translateX(-50%) scaleX(-1);transition:left 1s ease-in-out}
+  .night .me{position:absolute;left:46%;top:10px;width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid #ffb02e;background:#fff}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="game.js?v=13"></script>
+<script src="juego.js?v=2"></script>
+<script src="ifhelp.js?v=1"></script>
+<script>
+const F = IFH.F;
+const AN = { face: "👩🏽‍🎓", name: "Anika (student from Jaipur)" }, DA = { face: "👴🏽", name: "Dadaji (Anika's grandfather)" };
+const C = (who, q, opts, a, hint) => ({ t: "choice", who, q, opts, a, hint });
+const STA = ["Delhi", "Gurgaon", "Rewari", "Alwar", "Bandikui", "Jaipur"];
+JUEGO.start({
+  id: "night-train", key: "e10-night-train", icon: "🚂", topic: "If clauses (type I + II) · exam training", title: "Night Train to Jaipur",
+  intro: `<p>It's 11 p.m. at New Delhi station. You take the night train to <b>Jaipur</b>, where your volunteer project starts tomorrow.</p>
+    <p>In your compartment you meet <b>Anika</b>, a student from Jaipur, and her grandfather <b>Dadaji</b>. They love to talk about plans – and dreams. Answer correctly, and the train rolls on to the next station.</p>
+    <p class="de">Gespräch im Nachtzug: Pläne (Typ I) und Träume (Typ II). Jede richtige Antwort bringt den Zug weiter Richtung Jaipur.</p>`,
+  goLabel: "🚂 All aboard!", time: "approx. 8–10 minutes", rulesLabel: "If clauses", rules: IFH.RULES,
+  stages: [
+    { label: "Delhi → Rewari", title: "Plans or dreams?", memo: "📌 Possible → if + present, will · Unreal → if + past, would", intro: `<div class="who"><div class="face">👩🏽‍🎓</div><div><b class="n">Anika</b>Hi! Are you going to Jaipur too? Let's talk – it's a long night!<div class="de">Möglich oder nur geträumt? Wähle die richtige Form.</div></div></div>`, tasks: [
+      C(AN, "If the train ___ on time, we will arrive at six in the morning.", ["arrives", "arrived", "will arrive"], "arrives", "will arrive → type I → if + simple present: <b>arrives</b>."),
+      C(DA, "If I ___ young again, I would travel all over the world.", ["were", "am", "will be"], ["were", "was"], "would travel → unreal → type II → if + simple past: <b>were</b> (also: was)."),
+      C({ av: true, name: "You" }, "If I get the job at the orphanage, I ___ the kids English.", ["will teach", "would teach", "teach"], "will teach", "If I get … (present) → type I → <b>will teach</b>."),
+      C(AN, "If I had a million rupees, I ___ a school in my village.", ["would build", "will build", "build"], "would build", "had → unreal → type II → <b>would build</b>."),
+      { t: "sort", task: "Possible or unreal? Sort the sentences.", taskDe: "Möglich (Typ I) oder unwirklich (Typ II)?", buckets: ["Type I – possible", "Type II – unreal"],
+        items: [["If you visit Jaipur, you'll love it.", 0], ["We will miss the bus if we don't hurry.", 0], ["If it rains, we'll stay inside.", 0], ["If I were a bird, I would fly home.", 1], ["If I spoke Hindi, I would understand the film.", 1], ["If we had more time, we'd visit Goa.", 1]],
+        why: { 0: "present + will → type I (possible). – Typ I.", 1: "past + would → type II (unreal). – Typ II." } } ] },
+    { label: "Rewari → Bandikui", title: "Midnight talk", memo: "📌 Type I: if + simple present → will · Type II: if + simple past → would · never will/would in the if-clause", intro: `<div class="who"><div class="face">👴🏽</div><div><b class="n">Dadaji</b>Chai, anyone? Tell me about yourself, young friend.<div class="de">Wie in der Klassenarbeit: Setze die Verben in der richtigen Form ein.</div></div></div>`, tasks: [
+      Object.assign(F(1, "If you ___ hungry, there ___ chai and samosas at the next station.", ["be", "be"], ["are", "will be|'ll be"]), { who: DA }),
+      Object.assign(F(2, "If this train ___ faster, we ___ in Jaipur by midnight.", ["go", "be"], ["went", "would be|'d be"]), { who: AN }),
+      Object.assign(F(1, "If you ___ the Amber Fort, you ___ the best view of the city.", ["visit", "have"], ["visit", "will have|'ll have"]), { who: AN }),
+      Object.assign(F(2, "If I ___ a ticket, the guard ___ me off the train.", ["not have", "throw"], ["didn't have|did not have", "would throw|'d throw"]), { who: { av: true, name: "You" } }),
+      Object.assign(F(1, "You ___ the sunrise over the desert if you ___ up early.", ["see", "get"], ["will see|'ll see", "get"]), { who: DA }),
+      Object.assign(F(2, "If my grandson ___ here, he ___ you everything about trains.", ["be", "tell"], ["were|was", "would tell|'d tell"]), { who: DA }) ] },
+    { label: "Bandikui → Jaipur", title: "Sunrise", memo: "📌 If-clause first → comma · no will / would in the if-clause", intro: `<div class="who"><div class="face">👩🏽‍🎓</div><div><b class="n">Anika</b>Look, the sun is coming up! We are almost in Jaipur.<div class="de">Bilde Sätze und finde die Fehler.</div></div></div>`, tasks: [
+      { t: "order", task: "Put the words in the right order.", taskDe: "Wenn ich mehr Zeit hätte, würde ich ein Jahr in Indien bleiben.", words: ["If", "I", "had", "more", "time,", "I", "would", "stay", "in", "India", "for", "a", "year."], a: "If I had more time, I would stay in India for a year." },
+      { t: "order", task: "Put the words in the right order.", taskDe: "Ich schicke dir eine Postkarte, wenn ich eine schöne finde.", words: ["I", "will", "send", "you", "a", "postcard", "if", "I", "find", "a", "nice", "one."], a: "I will send you a postcard if I find a nice one." },
+      { t: "error", task: "Find the mistake and correct it.", taskDe: "Finde den Fehler und verbessere ihn.", words: ["If", "we", "will arrive", "late,", "Anika's", "mum", "will", "wait", "at", "the", "station."], bad: 2, fix: "arrive", opts: ["arrive", "arrived", "would arrive"], hint: "No will in the if-clause: <b>If we arrive late, …</b>" },
+      { t: "error", task: "Find the mistake and correct it.", taskDe: "Finde den Fehler und verbessere ihn.", words: ["If", "I", "would have", "a", "better", "camera,", "I", "would", "take", "more", "photos."], bad: 2, fix: "had", opts: ["had", "have", "will have"], hint: "No would in the if-clause: <b>If I had a better camera, …</b>" } ] }
+  ],
+  scene: S => { const f = S.done ? 1 : S.solved / S.total, x = 4 + f * 92;
+    return `<div class="night"><div class="moon">${S.done ? "🌅" : "🌙"}</div>${[[12, 20], [30, 40], [52, 18], [70, 50], [86, 28], [44, 62]].map(p => `<div class="star" style="left:${p[0]}%;top:${p[1]}px"></div>`).join("")}
+      <div class="me">${E8.myAvatar()}</div><div class="rail"></div>${STA.map((n, i) => { const sx = 4 + i * 92 / 5; return `<div class="sta ${sx <= x + .5 ? "on" : ""}" style="left:${sx}%"><i></i>${n}</div>`; }).join("")}
+      <div class="train" style="left:${x}%">🚂</div></div>`; },
+  outro: `<div style="font-size:64px">🌅🚂🏰</div><h1>Welcome to Jaipur!</h1><p>Anika gives you her phone number: "If you need help, call me!" – Dadaji laughs: "And if I were you, I would try the lassi at the station!"</p>`
+});
+</script>
+</body>
+</html>
