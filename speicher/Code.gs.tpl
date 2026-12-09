@@ -81,9 +81,25 @@ function ensureSheets() {
 function doGet() { return out({ ok: true, msg: "English 10 Speicher läuft." }); }
 
 function doPost(e) {
+  /* Nur-Lese-Aktionen ohne Sperre, damit sie das Speichern der Spielstände nicht blockieren */
+  try {
+    const d0 = JSON.parse(e.postData.contents);
+    if (d0 && (d0.action === "live" || d0.action === "scores" || d0.action === "houses")) {
+      if (d0.action === "live") {
+        const cache = CacheService.getScriptCache(), key = "live_" + d0.from + "_" + d0.to;
+        const hit = cache.get(key);
+        if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+        loadCat();
+        const txt = JSON.stringify({ ok: true, live: live(d0) });
+        try { cache.put(key, txt, 45); } catch (x) {}
+        return ContentService.createTextOutput(txt).setMimeType(ContentService.MimeType.JSON);
+      }
+      return out(handle(d0));
+    }
+  } catch (err) { return out({ ok: false, error: "server" }); }
   const lock = LockService.getScriptLock();
   try {
-    lock.waitLock(15000);
+    lock.waitLock(28000);
     const d = JSON.parse(e.postData.contents);
     return out(handle(d));
   } catch (err) {

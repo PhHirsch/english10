@@ -90,7 +90,7 @@ async function poll() {
   if (r && r.ok) draw(r.live); else if ($("err")) $("err").textContent = "⚠️ No connection – trying again …"; else draw({ top: [] });
 }
 if (!FROM || !TO) setup();
-else { draw({ top: [] }); poll(); TIMER = setInterval(poll, 20000);
+else { draw({ top: [] }); poll(); TIMER = setInterval(poll, 45000);
   setInterval(() => { const c = $("clk"); if (!c) return; const now = Date.now(), left = Math.max(0, TO - now);
     c.innerHTML = now < FROM ? `starts ${hm(FROM)}` : left ? `${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, "0")}<small>time left</small>` : "FINISHED"; }, 1000); }
 </script>
