@@ -19,7 +19,7 @@
 </head>
 <body>
 <main id="app"></main>
-<script src="game.js?v=13"></script>
+<script src="game.js?v=14"></script>
 <script src="juego.js?v=2"></script>
 <script>
 if (new Date() < new Date(2026, 11, 9) && !/[?&]preview\b/.test(location.search)) { document.getElementById("app").innerHTML = `<div style="max-width:620px;margin:60px auto;text-align:center;font-family:-apple-system,Arial,sans-serif;color:#fff;background:#0008;border-radius:16px;padding:24px"><div style="font-size:64px">🔒</div><h1>Coming soon!</h1><p>This game opens on <b>9 December</b>.<br><i>Dieses Spiel ist ab dem 9. Dezember freigeschaltet.</i></p><p><a href="./" style="color:#ffd23a">← All games</a></p></div>`; throw new Error("locked until 9 Dec"); }

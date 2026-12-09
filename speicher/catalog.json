@@ -817,6 +817,13 @@
 "kind": "chef"
 },
 {
+"id": "hat-banana",
+"slot": "hat",
+"name": "Banana hat 🍌",
+"price": 250,
+"kind": "banana"
+},
+{
 "id": "hat-catears",
 "slot": "hat",
 "name": "Cat ears",

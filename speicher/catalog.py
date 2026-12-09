@@ -83,6 +83,7 @@ add("top-led","top","LED jacket ✨",1000,kind="led",color="#1d1f26",lvl=7)
 # ---- Hüte Spezial
 add("hat-party","hat","Party hat",100,kind="party")
 add("hat-chef","hat","Chef's hat",150,kind="chef")
+add("hat-banana","hat","Banana hat 🍌",250,kind="banana")
 add("hat-catears","hat","Cat ears",200,kind="catears")
 add("hat-devil","hat","Devil horns",300,kind="devil")
 add("hat-pirate","hat","Pirate hat",400,kind="pirate")
