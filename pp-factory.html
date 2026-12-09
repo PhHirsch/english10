@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>The Participle Factory · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:radial-gradient(ellipse at 50% 0%,#2a3a4a 0%,#0c1218 70%);--panel:#141d26;--txt:#eef4fa;--muted:#9fb2c4;--line:#2f4356;--btn:#1a2633;--accent:#ffb02e;--accentTxt:#2a1800;--accent2:#ffd27a;--bubble:#1c2a38;--input:#0b1118;--ok:#7ee8a0;--bad:#ffcf3a}
+  .fac{position:relative;height:160px;overflow:hidden;border-radius:14px 14px 0 0;background:linear-gradient(#3a4a5a,#24323f)}
+  .fac .belt{position:absolute;left:0;right:0;bottom:30px;height:16px;background:repeating-linear-gradient(90deg,#555 0 14px,#777 14px 28px);animation:belt 1.2s linear infinite}
+  @keyframes belt{to{background-position:28px 0}}
+  .fac .box{position:absolute;bottom:46px;font-size:30px;transition:left 1s}
+  .fac .stamp{position:absolute;left:50%;top:18px;transform:translateX(-50%);font-size:34px}
+  .fac .sign{position:absolute;right:4%;top:12px;background:#ffb02e;color:#2a1800;border-radius:8px;padding:4px 10px;font-weight:800;font-size:13px}
+  .hud{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font-family:Menlo,Consolas,monospace;font-size:14px;color:#ffd27a;background:#0b1118;border-top:1px solid #2f4356}
+  .read{background:#f4f7fa;color:#1c2a38;border-radius:10px;padding:12px 16px;margin:10px 0;font-size:19px;line-height:1.7}
+  .read .h{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+  .read td{padding:2px 14px 2px 0}.read th{text-align:left;padding-right:14px;font-size:14px;opacity:.7}
+  .me{position:absolute;left:3%;top:10px;width:46px;height:46px;border-radius:50%;overflow:hidden;border:3px solid #ffb02e;background:#fff}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="game.js?v=21"></script>
+<script src="juego.js?v=2"></script>
+<script src="passive-kit.js?v=1"></script>
+<script>
+const { C, PP, O, who } = PK;
+const MO = (t) => who("🤖", "MO, the factory robot", t);
+const TABLE = `<div class="read"><div class="h">The three forms of a verb</div><table>
+  <tr><th>infinitive</th><th>simple past</th><th>3rd form</th></tr>
+  <tr><td>pick</td><td>picked</td><td><b>picked</b></td></tr>
+  <tr><td>pack</td><td>packed</td><td><b>packed</b></td></tr>
+  <tr><td>make</td><td>made</td><td><b>made</b></td></tr>
+  <tr><td>write</td><td>wrote</td><td><b>written</b></td></tr></table></div>`;
+
+JUEGO.start({
+  id: "pp-factory", key: "e10-pp-factory", icon: "🏭", topic: "Passive · Step 0: 3rd forms", title: "The Participle Factory",
+  intro: `<p>Welcome to the <b>Participle Factory</b>! Here, verbs arrive on a conveyor belt and get a stamp with their <b>3rd form</b> (past participle).</p>
+    <p>But MO, the factory robot, has a problem: his memory chip is broken and he stamps the wrong forms. Help him before the next delivery leaves the factory!</p>
+    <p class="de">Die 3. Form brauchst du gleich für das Passiv. Du kommst nur weiter, wenn alles richtig ist.</p>`,
+  goLabel: "🏭 Start the machine", time: "approx. 12 minutes", rulesLabel: "3rd forms",
+  rules: `<h2>The 3rd form (past participle)</h2>
+    <div class="rule"><b>Regular verbs:</b> infinitive + <b>-ed</b> (same as simple past)<br><span class="ex">pick – picked – picked · open – opened – opened</span></div>
+    <div class="rule"><b>Spelling:</b> use → us<b>ed</b> · dry → dr<b>ied</b> · stop → sto<b>pped</b> · plan → pla<b>nned</b></div>
+    <div class="rule"><b>Irregular verbs – type A:</b> 3rd form = simple past<br><span class="ex">make – made – made · build – built – built · sell – sold – sold · send – sent – sent · find – found – found · buy – bought – bought · bring – brought – brought · put – put – put · cut – cut – cut</span></div>
+    <div class="rule"><b>Irregular verbs – type B:</b> 3rd form often ends in <b>-n / -en</b><br><span class="ex">take – took – taken · write – wrote – written · give – gave – given · steal – stole – stolen · eat – ate – eaten · speak – spoke – spoken · drive – drove – driven · break – broke – broken · grow – grew – grown · know – knew – known · see – saw – seen · show – showed – shown · wear – wore – worn</span></div>
+    <p class="de">Unregelmäßige Verben musst du lernen – die Liste steht hinten im Buch.</p>`,
+  stages: [
+    { label: "Part 1", title: "🔧 The control room", go: "Look at the screen →",
+      intro: MO("Beep! Hello! My memory chip is broken. On my screen there is a table with verbs. Can you tell me how the third column works?"),
+      memo: TABLE, tasks: [
+      C("Look at <i>pick – picked – <b>picked</b></i>. How do you make the 3rd form of a <b>regular</b> verb?", ["infinitive + -ed", "infinitive + -ing", "infinitive + -s"], "picked, packed → -ed.", { noType: true, after: "Regular verbs: 3rd form = infinitive + <b>-ed</b> – just like the simple past." }),
+      C("Is the 3rd form of a regular verb the same as its simple past?", ["Yes – picked / picked", "No – it's always different"], "picked – picked.", { noType: true }),
+      C("Look at <i>make – made – made</i> and <i>write – wrote – written</i>. These verbs are …", ["irregular – you have to learn them", "regular – you just add -ed"], "maked? writed? No!", { noType: true, after: "Irregular verbs have their own forms. Many of them end in <b>-n / -en</b>: written, taken, given …" }),
+      C("What is the 3rd form of <b>write</b>?", ["written", "wrote", "writed"], "write – wrote – written.", { noType: true })] },
+    { label: "Part 2", title: "📦 Sorting the delivery",
+      intro: MO("A new delivery of verbs has arrived. Put the regular verbs into the green box and the irregular verbs into the orange box."),
+      memo: "📌 regular: + -ed · irregular: own forms (learn them!)", tasks: [
+      { t: "sort", task: "Regular or irregular?", taskDe: "Regelmäßig oder unregelmäßig?", buckets: ["🟩 regular (+ -ed)", "🟧 irregular"],
+        why: ["regular → just add -ed.", "irregular → it has its own 3rd form."],
+        items: [["pick", 0], ["make", 1], ["open", 0], ["write", 1], ["clean", 0], ["take", 1], ["use", 0], ["find", 1], ["check", 0], ["sell", 1]],
+        show: "regular: pick, open, clean, use, check · irregular: make, write, take, find, sell" }] },
+    { label: "Part 3", title: "🟩 The -ed machine",
+      intro: MO("This machine stamps regular verbs. But careful with the spelling! Look at my notes first."),
+      memo: "📌 use → us<b>ed</b> · dry → dr<b>ied</b> (consonant + y → ied) · stop → sto<b>pped</b> (short vowel + one consonant → double it)", tasks: [
+      PP("clean", ["cleaned"], "regular: clean + ed."),
+      PP("use", ["used"], "use already ends in -e → just add -d."),
+      PP("dry", ["dried"], "consonant + y → -ied: dried."),
+      PP("stop", ["stopped"], "short vowel + one consonant → double it: stopped."),
+      PP("carry", ["carried"], "consonant + y → -ied: carried."),
+      PP("invent", ["invented"], "regular: invent + ed.")] },
+    { label: "Part 4", title: "🟧 Machine A: easy irregulars",
+      intro: MO("These irregular verbs are easy: their 3rd form is the same as their simple past. Choose the right stamp!"),
+      memo: "📌 Type A: 3rd form = simple past · make – made – <b>made</b> · build – built – <b>built</b>", tasks: [
+      C("build – built – ___", ["built", "builded", "build"], "build – built – built."),
+      C("sell – sold – ___", ["sold", "selled", "sell"], "sell – sold – sold."),
+      C("send – sent – ___", ["sent", "sended", "send"], "send – sent – sent."),
+      C("buy – bought – ___", ["bought", "buyed", "brought"], "buy – bought – bought. (brought = bring!)"),
+      C("put – put – ___", ["put", "putted", "puted"], "put – put – put."),
+      PP("find", ["found"], "find – found – found."),
+      PP("bring", ["brought"], "bring – brought – brought."),
+      PP("make", ["made"], "make – made – made.")] },
+    { label: "Part 5", title: "🟧 Machine B: -n / -en",
+      pick: { q: "Which part of the machine do you repair first?", qDe: "Was reparierst du zuerst?", intro: MO("Oh no, machine B is smoking! Two parts are broken: the <b>blue</b> stamp and the <b>red</b> stamp."),
+        opts: [{ t: "🔵 The blue stamp", intro: "<p>You open the blue stamp. Inside: lots of verbs that end in <b>-en</b>.</p>", first: [0, 1, 2] },
+               { t: "🔴 The red stamp", intro: "<p>You open the red stamp. Inside: verbs that end in <b>-n</b>.</p>", first: [3, 4, 5] }] },
+      intro: `<p>Many irregular 3rd forms end in <b>-n</b> or <b>-en</b>. Type the 3rd form.</p><p class="de">Schreibe die 3. Form. Schau in die Merk-Box, wenn du unsicher bist.</p>`,
+      memo: "📌 take – took – <b>taken</b> · write – wrote – <b>written</b> · grow – grew – <b>grown</b> · see – saw – <b>seen</b>", tasks: [
+      PP("take", ["taken"], "take – took – taken."),
+      PP("give", ["given"], "give – gave – given."),
+      PP("steal", ["stolen"], "steal – stole – stolen."),
+      PP("grow", ["grown"], "grow – grew – grown."),
+      PP("know", ["known"], "know – knew – known."),
+      PP("see", ["seen"], "see – saw – seen."),
+      PP("drive", ["driven"], "drive – drove – driven."),
+      PP("speak", ["spoken"], "speak – spoke – spoken.")] },
+    { label: "Part 6", title: "🔍 Quality control",
+      intro: MO("Before the delivery leaves, we check every stamp. Which stamps are right – and which are wrong?"),
+      memo: "📌 Careful: no -ed for irregular verbs! (taked ✗ → taken ✓)", tasks: [
+      { t: "sort", task: "Right or wrong stamp?", taskDe: "Richtiger oder falscher Stempel?", buckets: ["✅ right", "❌ wrong"],
+        why: ["This is the correct 3rd form.", "This verb is irregular – the -ed form is wrong."],
+        items: [["taken", 0], ["taked", 1], ["written", 0], ["writed", 1], ["sold", 0], ["selled", 1], ["grown", 0], ["growed", 1], ["bought", 0], ["buyed", 1]],
+        show: "right: taken, written, sold, grown, bought · wrong: taked, writed, selled, growed, buyed" }] },
+    { label: "Finale", title: "🚚 The big delivery",
+      intro: MO("Everything is repaired! Now the last delivery: mixed verbs. Stamp them all – and you are the factory hero!"),
+      memo: "📌 regular: + -ed · irregular: learn them (made, built, sold, taken, written, grown …)", tasks: [
+      PP("pack", ["packed"], "regular: pack + ed."),
+      PP("write", ["written"], "write – wrote – written."),
+      PP("cut", ["cut"], "cut – cut – cut."),
+      PP("break", ["broken"], "break – broke – broken."),
+      PP("plan", ["planned"], "short vowel + one consonant → planned."),
+      PP("eat", ["eaten"], "eat – ate – eaten."),
+      PP("show", ["shown", "showed"], "show – showed – shown."),
+      PP("wear", ["worn"], "wear – wore – worn.")] }
+  ],
+  scene: (S) => { const k = S.done ? 7 : Math.min(S.stage, 7);
+    return `<div class="fac"><div class="me">${E8.myAvatar()}</div><div class="sign">${S.done ? "✔ ALL STAMPS OK" : "⚠ MEMORY CHIP BROKEN"}</div><div class="stamp">🤖</div>
+      <div class="belt"></div><div class="box" style="left:${8 + k * 12}%">📦</div></div>
+      <div class="hud"><span>🔧 MACHINES: ${k} / 7</span><span>📦 DELIVERY ${S.done ? "READY ✔" : "WAITING"}</span></div>`; },
+  outro: `<div style="font-size:56px">🏭🤖</div><h1>Factory saved!</h1>
+    <p>MO beeps happily: “All stamps are correct! Thank you! Now you know the 3rd forms – and you will need them for the <b>passive</b>. See you on the next step of the Passive Path!”</p>`
+});
+</script>
+</body>
+</html>

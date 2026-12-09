@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>The Time Capsule · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:radial-gradient(ellipse at 50% 0%,#4a2a5a 0%,#120818 70%);--panel:#1e1226;--txt:#f6eefa;--muted:#c8b0d6;--line:#4a3058;--btn:#28183a;--accent:#e8b84a;--accentTxt:#2a1e00;--accent2:#f5dc9a;--bubble:#2a1a38;--input:#100818;--ok:#7ee8a0;--bad:#ffcf3a}
+  .tl{position:relative;height:160px;overflow:hidden;border-radius:14px 14px 0 0;background:linear-gradient(#2a1a3a,#3a2450)}
+  .tl .line{position:absolute;left:5%;right:5%;top:96px;border-top:4px solid #e8b84a}
+  .tl .ev{position:absolute;top:56px;width:64px;text-align:center;font-size:26px;line-height:1.1;opacity:.25;transition:opacity .6s}
+  .tl .ev.on{opacity:1}
+  .tl .ev small{display:block;font-size:11px;font-weight:800;color:#f5dc9a;margin-top:18px}
+  .tl .q{position:absolute;right:4%;top:10px;background:#e8b84a;color:#2a1e00;border-radius:10px;padding:4px 10px;font-weight:800;font-size:13px}
+  .hud{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font-family:Menlo,Consolas,monospace;font-size:14px;color:#f5dc9a;background:#100818;border-top:1px solid #4a3058}
+  .read{background:#fbf6ea;color:#3a2a14;border-radius:10px;padding:12px 16px;margin:10px 0;font-size:19px;line-height:1.7}
+  .read .h{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+  .me{position:absolute;left:3%;top:10px;width:46px;height:46px;border-radius:50%;overflow:hidden;border:3px solid #e8b84a;background:#fff}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="game.js?v=21"></script>
+<script src="juego.js?v=2"></script>
+<script src="passive-kit.js?v=1"></script>
+<script>
+const { C, FP, ER, O, who } = PK;
+const DR = (t) => who("👨🏽‍🏫", "Dr Mehra (museum curator)", t);
+const LABELS = `<div class="read"><div class="h">Exhibition labels · India – Then &amp; Now</div>
+  The Taj Mahal <u>was built</u> between 1632 and 1653.<br>The first passenger train in India <u>was opened</u> in 1853.<br>An early form of chess <u>was invented</u> in India.<br>Thousands of stones <u>were brought</u> to Agra.</div>`;
+const EVENTS = [["♟️", "CHESS"], ["🕌", "1653"], ["🚂", "1853"], ["🏛️", "1924"], ["🧂", "1930"], ["🇮🇳", "1947"]];
+
+JUEGO.start({
+  id: "passive-2", key: "e10-passive-2", icon: "🕰️", topic: "Passive · Step 2: simple past (was/were + 3rd form, by)", title: "The Time Capsule",
+  intro: `<p>The National Museum in <b>Delhi</b> is opening a new exhibition tomorrow: <b>“India – Then &amp; Now”</b>. You are helping the curator, Dr Mehra, as a volunteer.</p>
+    <p>But there's a problem: the old labels for the exhibits got wet in the monsoon rain, and some words are missing. Write new labels before the doors open at 9 am!</p>
+    <p class="de">Heute lernst du das Passiv in der <b>Vergangenheit</b>. Du kommst nur weiter, wenn alles richtig ist.</p>`,
+  goLabel: "🕰️ Open the time capsule", time: "approx. 15 minutes", rulesLabel: "Passive",
+  get rules() { const S = JUEGO.S; return !S || S.stage < 1 ? `<h2>📘 Passive in the past</h2><p>You will discover the rule yourself in a moment! <span class="de">Die Regel findest du gleich selbst heraus.</span></p>`
+    : `<h2>The passive (simple past)</h2>
+      <div class="rule"><b>Form:</b> <b>was / were</b> + <b>3rd form</b><br>one thing → <b>was</b>: <span class="ex">The Taj Mahal was built in the 17th century.</span><br>more things → <b>were</b>: <span class="ex">Thousands of stones were brought to Agra.</span></div>
+      <div class="rule"><b>Present or past?</b> is / are + 3rd form = present (regularly) · was / were + 3rd form = past (in 1853, yesterday, last year …)</div>
+      ${S.stage >= 4 ? `<div class="rule"><b>Who did it?</b> → <b>by</b> + person: <span class="ex">The Gateway of India was designed by George Wittet.</span><br>Only use <b>by</b> if the person is important!</div>` : ""}
+      <div class="rule"><b>Negative:</b> wasn't / weren't + 3rd form.</div>
+      <p class="de">Simple past passive: was/were + 3. Form. Einzahl → was, Mehrzahl → were.</p>`; },
+  stages: [
+    { label: "Part 1", title: "🏷️ The old labels", go: "Read the labels →",
+      intro: DR("Thank you for coming! Look, these four labels are still OK. Read them carefully – the verbs are like the ones at the tea factory, but a little different …"),
+      memo: LABELS, tasks: [
+      C("<i>The Taj Mahal was built between 1632 and 1653.</i> – When did this happen?", ["in the past", "every day", "in the future"], "1632 – 1653.", { noType: true }),
+      C("Look at <i>was built · was opened · were brought</i>. How is the verb built?", ["was / were + 3rd form", "is / are + 3rd form", "was / were + -ing form"], "built, opened, brought = 3rd forms.", { noType: true, after: "Past passive = <b>was / were</b> + <b>3rd form</b>." }),
+      C("Tea factory: <i>The tea <b>is</b> packed.</i> – Museum: <i>The Taj Mahal <b>was</b> built.</i> What changes?", ["only is → was (present → past)", "the 3rd form changes too", "nothing"], "packed / built – the 3rd form stays the same!", { noType: true, after: "Only the form of <b>be</b> changes: is → <b>was</b>, are → <b>were</b>. The 3rd form stays." }),
+      C("<i>The first train <b>was</b> opened …</i> but <i>Thousands of stones <b>were</b> brought …</i> – why?", ["one train → was · many stones → were", "was = yesterday, were = long ago", "There is no reason."], "Singular or plural?", { noType: true, after: "One thing → <b>was</b> · more things → <b>were</b>." })] },
+    { label: "Part 2", title: "🚂 The railway room",
+      intro: DR("This room is about the first trains in India. Complete the labels: <b>was</b> or <b>were</b>?"),
+      memo: "📌 one thing → <b>was</b> + 3rd form · more things → <b>were</b> + 3rd form", tasks: [
+      C("The first railway line ___ opened in Mumbai in 1853.", ["was", "were"], "the railway line = one thing → was."),
+      C("Fourteen carriages ___ used for the first trip.", ["were", "was"], "carriages = more things → were."),
+      C("The engines ___ made in Britain.", ["were", "was"], "engines = more things → were."),
+      C("A 21-gun salute ___ fired at the start.", ["was", "were"], "a salute = one thing → was."),
+      C("About 400 people ___ invited to the first trip.", ["were", "was"], "people = more things → were."),
+      C("The trip ___ finished after 75 minutes.", ["was", "were"], "the trip = one thing → was.")] },
+    { label: "Part 3", title: "🗂️ Then or now?",
+      intro: DR("Some labels are about the past – others are about today. Sort them for the two rooms of our exhibition."),
+      memo: "📌 is / are + 3rd form = <b>now</b> · was / were + 3rd form = <b>then</b>", tasks: [
+      { t: "sort", task: "Then (past) or now (present)? Look at the verb forms.", taskDe: "Damals oder heute?", buckets: ["🕰️ Then (was/were + 3rd form)", "📱 Now (is/are + 3rd form)"],
+        why: ["was / were → past.", "is / are → present."],
+        items: [["The Taj Mahal was built in the 17th century.", 0], ["Tea is grown in Assam.", 1], ["Chess was invented in India.", 0], ["Millions of tickets are sold every day.", 1],
+                ["The first trains were made in Britain.", 0], ["Many films are made in Mumbai.", 1], ["The salt was taken from the sea.", 0], ["English is spoken in many Indian schools.", 1]],
+        show: "was/were + 3rd form = then · is/are + 3rd form = now" }] },
+    { label: "Part 4", title: "✍️ The wet labels",
+      pick: { q: "Which label do you write first?", qDe: "Welches Etikett schreibst du zuerst?", intro: DR("These two labels are completely wet. Which one do you want to write first?"),
+        opts: [{ t: "🕌 The Taj Mahal", intro: "<p>Dr Mehra gives you a photo of the white marble building.</p>", first: [0, 1, 2] },
+               { t: "🧂 The Salt March", intro: "<p>Dr Mehra shows you an old photo of Gandhi walking to the sea in 1930.</p>", first: [3, 4, 5] }] },
+      intro: `<p>Write the verbs: <b>was / were + 3rd form</b>.</p><p class="de">Kurzformen (wasn't, weren't) sind erlaubt.</p>`,
+      memo: "📌 was / were + 3rd form · build – built · bring – brought · use – used · make – made · take – taken", tasks: [
+      FP("The Taj Mahal ___ in Agra.", ["build"], ["was built"], ["build – built – built"], "Das Taj Mahal wurde in Agra gebaut."),
+      FP("White marble ___ for the walls.", ["use"], ["was used"], ["use – used – used"], "Weißer Marmor wurde für die Wände benutzt."),
+      FP("Precious stones ___ from many countries.", ["bring"], ["were brought"], ["bring – brought – brought"], "Edelsteine wurden aus vielen Ländern gebracht."),
+      FP("In 1930, salt ___ from the sea.", ["take"], ["was taken"], ["take – took – taken"], "1930 wurde Salz aus dem Meer genommen."),
+      FP("The salt ___ in the sun.", ["make"], ["was made"], ["make – made – made"], "Das Salz wurde in der Sonne hergestellt."),
+      FP("British salt ___ any more.", ["not buy"], ["wasn't bought|was not bought"], ["buy – bought – bought"], "Britisches Salz wurde nicht mehr gekauft.")] },
+    { label: "Part 5", title: "🏛️ Who did it?", go: "Read the new labels →",
+      intro: DR("For two exhibits, visitors always ask: <i>Who did it?</i> Look at these labels."),
+      memo: `<div class="read"><div class="h">New labels</div>The Gateway of India was designed <u>by George Wittet</u>.<br>The Taj Mahal was built <u>by about 20,000 workers</u>.</div>`, tasks: [
+      C("<i>… was designed <b>by</b> George Wittet.</i> – What does <b>by</b> tell us?", ["who did it", "when it happened", "where it happened"], "by + person.", { noType: true, after: "<b>by</b> + person = who did it. – von …" }),
+      C("<i>Chess was invented in India.</i> – Why is there no <b>by</b> here?", ["Nobody knows who invented it – and it's not important.", "by is always wrong in the past.", "Chess invented itself."], "Do we know the person?", { noType: true, after: "Use <b>by</b> only if the person is important or interesting." }),
+      C("Which label needs <b>by</b>?", ["The Salt March was led ___ Mahatma Gandhi.", "The first train was opened ___ 1853.", "Tea is grown ___ Assam."], "Which sentence has a person who did it?"),
+      FP("The Gateway of India ___ by George Wittet.", ["design"], ["was designed"], ["design – designed – designed"], "Das Gateway of India wurde von George Wittet entworfen."),
+      FP("The first exhibition ___ by 2,000 visitors.", ["see"], ["was seen"], ["see – saw – seen"], "Die erste Ausstellung wurde von 2000 Besuchern gesehen.")] },
+    { label: "Finale", title: "🚪 9 am – the doors open",
+      intro: DR("It's almost 9 o'clock! Two last labels – and then I need you to check the guidebook for mistakes."),
+      memo: "📌 was (one) / were (more) + 3rd form · by + person", tasks: [
+      O(["The", "Taj", "Mahal", "was", "built", "in", "the", "17th", "century."], "Das Taj Mahal wurde im 17. Jahrhundert gebaut."),
+      O(["The", "Gateway", "of", "India", "was", "designed", "by", "George", "Wittet."], "Das Gateway of India wurde von George Wittet entworfen."),
+      ER(["The", "stones", "was", "brought", "to", "Agra."], 2, "were", ["were", "is", "be"], "stones = more things → were brought."),
+      ER(["The", "first", "train", "was", "open", "in", "1853."], 4, "opened", ["opened", "opening", "opens"], "was + 3rd form: was opened."),
+      ER(["Chess", "is", "invented", "in", "India", "long", "ago."], 1, "was", ["was", "were", "are"], "long ago = past → was invented.")] }
+  ],
+  scene: (S) => { const k = S.done ? 6 : Math.min(S.stage, 6);
+    return `<div class="tl"><div class="me">${E8.myAvatar()}</div><div class="q">${S.done ? "✔ DOORS OPEN" : "⏰ OPENING 9 AM"}</div><div class="line"></div>
+      ${EVENTS.map((e, i) => `<div class="ev ${i < k || S.done ? "on" : ""}" style="left:calc(${10 + i * 16}% - 22px)">${e[0]}<small>${e[1]}</small></div>`).join("")}</div>
+      <div class="hud"><span>🏷️ LABELS: ${k} / 6</span><span>🏛️ ${S.done ? "EXHIBITION OPEN ✔" : "NOT READY"}</span></div>`; },
+  outro: `<div style="font-size:56px">🏛️🕰️</div><h1>The exhibition is open!</h1>
+    <p>At 9 am the doors open, and hundreds of visitors read your labels. Dr Mehra smiles: “Every label was written perfectly – by you!” Last step on the Passive Path: the <b>Passive Machine</b>.</p>`
+});
+</script>
+</body>
+</html>

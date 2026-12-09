@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>The Passive Machine · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:radial-gradient(ellipse at 50% 0%,#1a3a5a 0%,#050d18 70%);--panel:#0e1a2a;--txt:#eaf4ff;--muted:#9ab8d6;--line:#24425e;--btn:#12243a;--accent:#3ad0ff;--accentTxt:#002030;--accent2:#a8ecff;--bubble:#142a42;--input:#060e18;--ok:#7ee8a0;--bad:#ffcf3a}
+  .mach{position:relative;height:160px;overflow:hidden;border-radius:14px 14px 0 0;background:linear-gradient(#16304a,#0c1c2e)}
+  .mach .slot{position:absolute;top:62px;width:19%;height:56px;border-radius:10px;border:2px solid #24425e;background:#0a1626;text-align:center;font:800 12px/1.2 Menlo,Consolas,monospace;color:#5a7a9a;padding-top:8px;transition:all .5s}
+  .mach .slot b{display:block;font-size:20px}
+  .mach .slot.on{border-color:#3ad0ff;color:#a8ecff;background:#0f2a44;box-shadow:0 0 14px rgba(58,208,255,.5)}
+  .mach .q{position:absolute;right:4%;top:10px;background:#3ad0ff;color:#002030;border-radius:10px;padding:4px 10px;font-weight:800;font-size:13px}
+  .hud{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font-family:Menlo,Consolas,monospace;font-size:14px;color:#a8ecff;background:#060e18;border-top:1px solid #24425e}
+  .read{background:#f2f8ff;color:#12243a;border-radius:10px;padding:12px 16px;margin:10px 0;font-size:18px;line-height:1.7}
+  .read .h{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+  .read .ar{color:#2a7ab0;font-weight:800}
+  .me{position:absolute;left:3%;top:10px;width:46px;height:46px;border-radius:50%;overflow:hidden;border:3px solid #3ad0ff;background:#fff}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="game.js?v=21"></script>
+<script src="juego.js?v=2"></script>
+<script src="passive-kit.js?v=1"></script>
+<script>
+const { C, FP, PP, O, who } = PK;
+const KP = (t) => who("👨🏽‍💼", "Mr Kapoor (editor)", t);
+const DEMO = `<div class="read"><div class="h">HEADLINER 3000 · how it works</div>
+  ACTIVE: <i>Workers <u>pack</u> <b>the boxes</b>.</i><br><span class="ar">→</span> PASSIVE: <i><b>The boxes</b> <u>are packed</u> (by workers).</i><br><br>
+  ACTIVE: <i>Gandhi <u>led</u> <b>the Salt March</b>.</i><br><span class="ar">→</span> PASSIVE: <i><b>The Salt March</b> <u>was led</u> by Gandhi.</i></div>`;
+const STEPS = ["1 · FRONT", "2 · BE", "3 · 3RD FORM", "4 · BY?"];
+
+JUEGO.start({
+  id: "passive-3", key: "e10-passive-3", icon: "🤖", topic: "Passive · Step 3: active → passive", title: "The Passive Machine",
+  intro: `<p>You are doing a work placement at <b>The Mumbai Times</b>, a big newspaper. Newspaper headlines are often in the <b>passive</b>: what happened is more important than who did it.</p>
+    <p>The editor, Mr Kapoor, has a machine for that: the <b>HEADLINER 3000</b>. It changes active sentences into passive sentences – in four steps. But today it's broken, and the paper goes to print at midnight. You have to do the four steps yourself!</p>
+    <p class="de">Du lernst, wie man einen Aktivsatz Schritt für Schritt ins Passiv umformt.</p>`,
+  goLabel: "🤖 Start the machine", time: "approx. 15 minutes", rulesLabel: "4 steps",
+  get rules() { const S = JUEGO.S; return !S || S.stage < 1 ? `<h2>📘 Active → passive</h2><p>You will discover the steps yourself in a moment! <span class="de">Die Schritte findest du gleich selbst heraus.</span></p>`
+    : `<h2>Active → passive in 4 steps</h2>
+      <div class="rule"><b>Example:</b> <span class="ex">Workers packed the boxes.</span> → <span class="ex">The boxes were packed (by workers).</span></div>
+      <div class="rule"><b>Step 1:</b> The <b>object</b> goes to the front. <span class="ex">the boxes …</span></div>
+      <div class="rule"><b>Step 2:</b> Form of <b>be</b> – same tense as the active sentence:<br>present → <b>is / are</b> · past → <b>was / were</b> · one thing → is/was · more things → are/were</div>
+      <div class="rule"><b>Step 3:</b> <b>3rd form</b> of the verb. <span class="ex">pack → packed · take → taken</span></div>
+      <div class="rule"><b>Step 4:</b> The person → <b>by</b> + person – only if it is important! (no by with someone, people, they …)</div>
+      <p class="de">1. Objekt nach vorn · 2. Form von be in derselben Zeit · 3. 3. Form · 4. by + Person (nur wenn wichtig)</p>`; },
+  stages: [
+    { label: "Part 1", title: "📰 The manual", go: "Read the manual →",
+      intro: KP("The HEADLINER is broken, but here is the manual with two examples. Read them carefully: what happens to the sentence?"),
+      memo: DEMO, tasks: [
+      C("<i>Workers pack <b>the boxes</b>. → <b>The boxes</b> are packed.</i> – Which part goes to the <b>front</b>?", ["the object (the boxes)", "the subject (workers)", "the verb (pack)"], "Who or what is the sentence about now?", { noType: true, after: "Step 1: The <b>object</b> of the active sentence goes to the front." }),
+      C("<i>Workers <b>pack</b> … → … <b>are</b> packed</i> but <i>Gandhi <b>led</b> … → … <b>was</b> led</i>. Why <b>are</b> and <b>was</b>?", ["The tense stays the same: present → are, past → was", "It's random.", "are = singular, was = plural"], "pack = present · led = past.", { noType: true, after: "Step 2: The form of <b>be</b> has the same tense as the active verb." }),
+      C("<i>pack → packed · led → led</i>. What happens to the main verb?", ["It becomes the 3rd form.", "It stays the same.", "It becomes the -ing form."], "packed, led = 3rd forms.", { noType: true, after: "Step 3: the main verb → <b>3rd form</b>." }),
+      C("<i>… are packed (by workers)</i> but <i>… was led <b>by Gandhi</b></i>. Why is <i>by workers</i> in brackets?", ["It's not important who packs the boxes – but Gandhi is important.", "by is always wrong.", "Workers are not people."], "Is the person interesting?", { noType: true, after: "Step 4: <b>by</b> + person – only if the person is important." })] },
+    { label: "Step 1", title: "1️⃣ Object to the front",
+      intro: KP("Let's repair the machine slot by slot. Slot 1: Which words go to the <b>front</b> of the passive sentence?"),
+      memo: "📌 Step 1: the <b>object</b> (who or what gets the action) goes to the front.", tasks: [
+      C("<i>Thieves stole three paintings.</i> → ___ were stolen.", ["Three paintings", "Thieves", "Stole"], "What was stolen?"),
+      C("<i>People speak English all over India.</i> → ___ is spoken all over India.", ["English", "People", "India"], "What is spoken?"),
+      C("<i>The police found the car in Pune.</i> → ___ was found in Pune.", ["The car", "The police", "Pune"], "What was found?"),
+      C("<i>A famous chef cooks the meals.</i> → ___ are cooked by a famous chef.", ["The meals", "A famous chef", "Cooks"], "What is cooked?"),
+      C("<i>The storm destroyed two bridges.</i> → ___ were destroyed.", ["Two bridges", "The storm", "Destroyed"], "What was destroyed?")] },
+    { label: "Step 2", title: "2️⃣ The right form of be",
+      intro: KP("Slot 2: Which form of <b>be</b> does the passive sentence need? Look at the <b>tense</b> of the active verb – and at the <b>new subject</b>!"),
+      memo: "📌 Step 2: present → <b>is / are</b> · past → <b>was / were</b> · one thing → is / was · more things → are / were", tasks: [
+      C("<i>People <b>speak</b> English in India.</i> → English ___ spoken in India.", ["is", "are", "was"], "speak = present · English = one thing → is."),
+      C("<i>The police <b>found</b> the cars yesterday.</i> → The cars ___ found yesterday.", ["were", "was", "are"], "found = past · cars = more things → were."),
+      C("<i>Workers <b>clean</b> the trains every night.</i> → The trains ___ cleaned every night.", ["are", "is", "were"], "clean = present · trains = more things → are."),
+      C("<i>A boy <b>found</b> the lost dog.</i> → The lost dog ___ found by a boy.", ["was", "were", "is"], "found = past · the dog = one thing → was."),
+      C("<i>The company <b>sells</b> 2 million phones a year.</i> → 2 million phones ___ sold a year.", ["are", "is", "were"], "sells = present · phones = more things → are."),
+      C("<i>Somebody <b>stole</b> my bike.</i> → My bike ___ stolen.", ["was", "is", "were"], "stole = past · bike = one thing → was.")] },
+    { label: "Step 3", title: "3️⃣ The 3rd form",
+      intro: KP("Slot 3 needs the <b>3rd form</b> of the verb. Look at the verb in the active sentence and type its 3rd form."),
+      memo: "📌 Step 3: the main verb → 3rd form · stole → stolen · wrote → written · built → built", tasks: [
+      PP("<i>The boys <b>broke</b> the window.</i> → The window was ___", ["broken"], "break – broke – broken."),
+      PP("<i>She <b>wrote</b> the article.</i> → The article was ___", ["written"], "write – wrote – written."),
+      PP("<i>They <b>built</b> a new school.</i> → A new school was ___", ["built"], "build – built – built."),
+      PP("<i>We <b>invite</b> all parents.</i> → All parents are ___", ["invited"], "regular: invited."),
+      PP("<i>Somebody <b>took</b> my phone.</i> → My phone was ___", ["taken"], "take – took – taken."),
+      PP("<i>People <b>eat</b> a lot of rice in India.</i> → A lot of rice is ___", ["eaten"], "eat – ate – eaten.")] },
+    { label: "Step 4", title: "4️⃣ by – or not?",
+      pick: { q: "Which headlines do you check first?", qDe: "Welche Schlagzeilen prüfst du zuerst?", intro: KP("Slot 4 decides: do we need <b>by</b> + person or not? Two piles of headlines are waiting."),
+        opts: [{ t: "⚽ Sports news", intro: "<p>You take the sports pile first.</p>", first: [0, 1] },
+               { t: "🚨 Crime news", intro: "<p>You take the crime pile first.</p>", first: [2, 3] }] },
+      intro: `<p>Choose the better headline.</p><p class="de">by + Person nur, wenn die Person wichtig oder interessant ist – nicht bei someone, people, they …</p>`,
+      memo: "📌 Step 4: <b>by</b> + person only if the person is important · no by with someone / somebody / people / they", tasks: [
+      C("<i>The youngest player in the team scored the winning goal.</i>", ["The winning goal was scored by the youngest player in the team.", "The winning goal was scored."], "Who scored it? That's the interesting part!", { noType: true }),
+      C("<i>People watched the match all over India.</i>", ["The match was watched all over India.", "The match was watched by people all over India."], "people → no by.", { noType: true }),
+      C("<i>Someone stole a famous painting.</i>", ["A famous painting was stolen.", "A famous painting was stolen by someone."], "someone → no by.", { noType: true }),
+      C("<i>A 10-year-old girl caught the thief.</i>", ["The thief was caught by a 10-year-old girl.", "The thief was caught."], "That's the interesting part of the story!", { noType: true })] },
+    { label: "All 4", title: "⚙️ All slots together",
+      intro: KP("The HEADLINER is almost repaired! Now do all four steps at once. Write the missing verb."),
+      memo: "📌 1 object to the front · 2 be (same tense) · 3 3rd form · 4 by + person (if important)", tasks: [
+      FP("<i>The thief stole the jewels.</i> → The jewels ___ by the thief.", ["steal"], ["were stolen"], ["steal – stole – stolen"], "Die Juwelen wurden vom Dieb gestohlen."),
+      FP("<i>Millions of people use trains in India.</i> → Trains ___ by millions of people.", ["use"], ["are used"], ["use – used – used"], "Züge werden von Millionen Menschen benutzt."),
+      FP("<i>A student wrote the best article.</i> → The best article ___ by a student.", ["write"], ["was written"], ["write – wrote – written"], "Der beste Artikel wurde von einer Schülerin geschrieben."),
+      FP("<i>Workers make the newspaper every night.</i> → The newspaper ___ every night.", ["make"], ["is made"], ["make – made – made"], "Die Zeitung wird jede Nacht gemacht."),
+      FP("<i>The fire destroyed two houses.</i> → Two houses ___ by the fire.", ["destroy"], ["were destroyed"], ["destroy – destroyed – destroyed"], "Zwei Häuser wurden vom Feuer zerstört."),
+      FP("<i>They didn't invite the mayor.</i> → The mayor ___ .", ["not invite"], ["wasn't invited|was not invited"], ["invite – invited – invited"], "Der Bürgermeister wurde nicht eingeladen.")] },
+    { label: "Finale", title: "🗞️ Midnight – print!",
+      intro: KP("Five minutes to midnight! Build the three headlines for the front page – and the paper can go to print."),
+      memo: "📌 object + is/are/was/were + 3rd form (+ by + person)", tasks: [
+      O(["Famous", "painting", "was", "stolen", "from", "museum."], "Berühmtes Gemälde aus Museum gestohlen."),
+      O(["Thief", "was", "caught", "by", "10-year-old", "girl."], "Dieb von 10-jährigem Mädchen gefasst."),
+      O(["New", "bridges", "are", "built", "in", "Mumbai."], "In Mumbai werden neue Brücken gebaut.")] }
+  ],
+  scene: (S) => { const k = S.done ? 6 : S.stage;
+    return `<div class="mach"><div class="me">${E8.myAvatar()}</div><div class="q">${S.done ? "🗞️ PRINTED!" : "⏰ PRINT AT MIDNIGHT"}</div>
+      ${STEPS.map((s, i) => `<div class="slot ${k >= i + 2 || S.done ? "on" : ""}" style="left:${4 + i * 24}%"><b>${k >= i + 2 || S.done ? "✔" : "…"}</b>${s}</div>`).join("")}</div>
+      <div class="hud"><span>🤖 HEADLINER 3000</span><span>${S.done ? "ALL SLOTS OK ✔" : "SLOTS: " + Math.max(0, Math.min(4, k - 1)) + " / 4"}</span></div>`; },
+  outro: `<div style="font-size:56px">🗞️🤖</div><h1>The paper is printed!</h1>
+    <p>At midnight the presses start. The next morning, all of Mumbai reads your headlines. Mr Kapoor laughs: “The machine was repaired – by you! You've finished the <b>Passive Path</b>.”</p>`
+});
+</script>
+</body>
+</html>

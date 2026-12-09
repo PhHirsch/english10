@@ -51,16 +51,15 @@ JUEGO.start({
     <p>On your first morning, there is big trouble: <b>500 boxes of tea</b> for a famous tea shop in London have disappeared! The ship leaves in two days. Your manager, Priya, needs your help to find the tea.</p>
     <p class="de">Du machst ein Praktikum bei einer Logistikfirma in Mumbai. 500 Kisten Tee sind verschwunden – finde sie! Du kommst nur weiter, wenn alles richtig ist.</p>`,
   goLabel: "🫖 Start the internship", time: "approx. 20 minutes", rulesLabel: "Passive",
-  get rules() { const S = JUEGO.S; return !S || S.stage < 1 ? `<h2>📘 Passive</h2><p>You will discover the rule yourself in a moment! <span class="de">Die Regel findest du gleich selbst heraus.</span></p>`
-    : `<h2>The passive</h2>
+  get rules() { return `<h2>The passive</h2>
       <div class="rule"><b>When?</b> The action (what happens) is more important than the person who does it. <span class="de">Die Handlung ist wichtiger als die Person.</span></div>
       <div class="rule"><b>Simple present passive:</b> am / is / are + 3rd form<br><span class="ex">The leaves are picked by hand. · Our tea is grown in Assam.</span></div>
       <div class="rule"><b>Simple past passive:</b> was / were + 3rd form<br><span class="ex">The boxes were loaded at 6 am. · The company was founded in 1998.</span></div>
       <div class="rule">Who did it? → <b>by</b> + person: <span class="ex">SpiceRoute was founded by Mrs Mehta.</span><br>Negative: <span class="ex">The boxes weren't checked.</span></div>
       <div class="rule">3rd forms: grow – grew – <b>grown</b> · send – sent – <b>sent</b> · take – took – <b>taken</b> · write – wrote – <b>written</b> · make – made – <b>made</b> · find – found – <b>found</b> · drive – drove – <b>driven</b> · give – gave – <b>given</b> · regular: pick – <b>picked</b></div>`; },
   stages: [
-    { label: "Part 1", title: "🏢 Welcome to SpiceRoute", go: "Read the poster →",
-      intro: `<div class="who"><div class="face">👩🏽‍💼</div><div><b class="n">Priya (manager)</b>Welcome! I'm sorry, but today is crazy. Before we start, look at the poster in our office. It explains what we do – and it uses a special kind of sentence. You'll need it for our reports!</div></div>`,
+    { label: "Part 1", title: "🏢 Welcome to SpiceRoute – recap", go: "Read the poster →",
+      intro: `<div class="who"><div class="face">👩🏽‍💼</div><div><b class="n">Priya (manager)</b>Welcome! I'm sorry, but today is crazy. Before we start, look at the poster in our office. It's full of passive sentences – you know them from the Passive Path. Let's check that you remember everything!</div></div>`,
       memo: POSTER, pista: "Schau dir die unterstrichenen Verben im Poster an.", tasks: [
       { t: "choice", q: "<i>The leaves are picked by hand.</i> – Does the sentence say <b>who</b> picks the leaves?", opts: ["No – what happens to the leaves is more important.", "Yes – Priya picks them."], a: "No – what happens to the leaves is more important.", noType: true, after: "In passive sentences, the <b>action</b> is important, not the person. – Die Handlung ist wichtig, nicht die Person.", hint: "Read the sentence again: there is no person in it." },
       { t: "choice", q: "Look at <i>is grown · are picked · are packed</i>. How is the verb built?", opts: ["form of be + 3rd form", "will + infinitive", "form of have + 3rd form"], a: "form of be + 3rd form", noType: true, after: "Passive = <b>be</b> (is/are) + <b>3rd form</b> (grown, picked …).", hint: "is / are = forms of be · grown, picked = 3rd forms." },

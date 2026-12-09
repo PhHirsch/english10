@@ -2,7 +2,14 @@
    Bekommen: mindestens 1 Stern · Gold: 3 Sterne · 👑: ohne Fehler (Flawless) · 🔥: Hard mode geschafft */
 /* Noch nicht freigegebene Spiele (Lobby + Album blenden sie aus). Zum Freischalten die id hier löschen. */
 window.LOCKED = ["passive", "final-u2"];
+/* Automatisch freischalten ab Datum (JJJJ-MM-TT, 0 Uhr): */
+(function () { const AB = { "pp-factory": "2026-12-16", "passive-1": "2026-12-16", "passive-2": "2026-12-16", "passive-3": "2026-12-16" };
+  const now = new Date(); Object.keys(AB).forEach(id => { const d = AB[id].split("-").map(Number); if (now < new Date(d[0], d[1] - 1, d[2])) window.LOCKED.push(id); }); })();
 window.CROMOS = [
+  { id: "pp-factory", f: "🤖", n: "MO", c: "#24323f", t: "The robot of the Participle Factory. Without his memory chip, he stamps \"taked\" – with your help, \"taken\"!", de: "aus The Participle Factory" },
+  { id: "passive-1", f: "👩🏽‍🌾", n: "Anjali", c: "#1f5a2a", t: "Tour guide at a tea estate in Assam. Every morning, the young leaves are picked – and she knows every step.", de: "aus The Tea Factory Tour" },
+  { id: "passive-2", f: "👨🏽‍🏫", n: "Dr Mehra", c: "#4a2a5a", t: "Curator at the National Museum in Delhi. His labels were destroyed by the rain – and rewritten by you.", de: "aus The Time Capsule" },
+  { id: "passive-3", f: "🗞️", n: "HEADLINER 3000", c: "#1a3a5a", t: "The headline machine of The Mumbai Times. Active in, passive out – in four steps.", de: "aus The Passive Machine" },
   { id: "if-museum", f: "🤖", n: "ARGUS", c: "#2a1f3a", t: "The security computer of the City History Museum. If you speak perfect English, he will open every door.", de: "aus Night at the Museum" },
   { id: "if-island", f: "🧑🏽", n: "Sam", c: "#0b4a58", t: "Your friend from the sailing course. If he had a boat, he would sail home – but he's got a mirror!", de: "aus Stranded" },
   { id: "passive", f: "👩🏽‍💼", n: "Priya", c: "#3a1e0a", t: "Manager at SpiceRoute Logistics in Mumbai. Her tea is shipped all over the world – if it isn't stolen first.", de: "aus Operation Chai" },
