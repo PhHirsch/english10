@@ -7,48 +7,54 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
+  :root{--u:1vh}
+  @supports (height:1dvh){:root{--u:1dvh}}
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#3a2a6a 0%,#0a0618 65%);color:#fff;font-family:Inter,Arial,sans-serif;overflow-x:hidden;overflow-y:auto}
+  html{background:#0a0618}
+  body{margin:0;min-height:calc(100*var(--u));background:radial-gradient(ellipse at 50% -10%,#3a2a6a 0%,#0a0618 65%);color:#fff;font-family:Inter,Arial,sans-serif;overflow-x:hidden;overflow-y:auto}
   body:before{content:"";position:fixed;inset:-50%;background:repeating-conic-gradient(from 0deg,#ffffff06 0 8deg,transparent 8deg 20deg);animation:rot 60s linear infinite;pointer-events:none}
   @keyframes rot{to{transform:rotate(360deg)}}
-  main{position:relative;max-width:1280px;margin:0 auto;padding:2vh 3vw 1.5vh}
+  main{position:relative;max-width:1280px;margin:0 auto;padding:calc(2*var(--u)) 3vw calc(1.5*var(--u))}
   .hd{display:flex;align-items:center;justify-content:space-between;gap:20px}
-  h1{font-family:Anton,Impact,sans-serif;font-size:6vh;margin:0;letter-spacing:.03em;line-height:1}
-  h1 .live{display:inline-block;background:#ff2a4a;color:#fff;font-family:Inter,Arial;font-weight:900;font-size:2.2vh;padding:.5vh 1.2vh;border-radius:8px;vertical-align:middle;margin-left:1vw;animation:bl 1.4s infinite}
+  h1{font-family:Anton,Impact,sans-serif;font-size:calc(6*var(--u));margin:0;letter-spacing:.03em;line-height:1}
+  h1 .live{display:inline-block;background:#ff2a4a;color:#fff;font-family:Inter,Arial;font-weight:900;font-size:calc(2.2*var(--u));padding:calc(.5*var(--u)) calc(1.2*var(--u));border-radius:8px;vertical-align:middle;margin-left:1vw;animation:bl 1.4s infinite}
   @keyframes bl{50%{opacity:.45}}
-  .sub{color:#c8b8ff;font-size:2.2vh;margin-top:.6vh}
-  .clock{text-align:right;font-family:Anton,Impact;font-size:5vh;color:#ffd23a;line-height:1}
-  .clock small{display:block;font-family:Inter;font-size:1.8vh;color:#c8b8ff}
-  .board{display:grid;gap:1.2vh;margin-top:2vh}
-  .row{display:grid;grid-template-columns:8vh 9vh 1fr auto;align-items:center;gap:2vw;background:linear-gradient(90deg,#ffffff14,#ffffff06);border:1px solid #ffffff22;border-radius:2vh;padding:.8vh 2.4vw;transition:transform .6s,box-shadow .6s}
-  .row.r1{background:linear-gradient(90deg,#ffd23a40,#ffffff08);border-color:#ffd23a;box-shadow:0 0 4vh #ffd23a33}
+  .sub{color:#c8b8ff;font-size:calc(2.2*var(--u));margin-top:calc(.6*var(--u))}
+  .clock{text-align:right;font-family:Anton,Impact;font-size:calc(5*var(--u));color:#ffd23a;line-height:1}
+  .clock small{display:block;font-family:Inter;font-size:calc(1.8*var(--u));color:#c8b8ff}
+  .board{display:grid;gap:calc(1.2*var(--u));margin-top:calc(2*var(--u))}
+  .row{display:grid;grid-template-columns:calc(8*var(--u)) calc(9*var(--u)) 1fr auto;align-items:center;gap:2vw;background:linear-gradient(90deg,#ffffff14,#ffffff06);border:1px solid #ffffff22;border-radius:calc(2*var(--u));padding:calc(.8*var(--u)) 2.4vw;transition:transform .6s,box-shadow .6s}
+  .row.r1{background:linear-gradient(90deg,#ffd23a40,#ffffff08);border-color:#ffd23a;box-shadow:0 0 calc(4*var(--u)) #ffd23a33}
   .row.r2{border-color:#d8e0f0} .row.r3{border-color:#e0904a}
   .row.up{animation:up 1.2s}
-  @keyframes up{0%{transform:scale(1.06);box-shadow:0 0 6vh #7ef0a0}100%{transform:scale(1)}}
-  .rk{font-family:Anton,Impact;font-size:5.2vh;text-align:center;line-height:1}
+  @keyframes up{0%{transform:scale(1.06);box-shadow:0 0 calc(6*var(--u)) #7ef0a0}100%{transform:scale(1)}}
+  .rk{font-family:Anton,Impact;font-size:calc(5.2*var(--u));text-align:center;line-height:1}
   .r1 .rk{color:#ffd23a} .r2 .rk{color:#e0e8f8} .r3 .rk{color:#f0a060}
-  .av{width:9vh;height:9vh;border-radius:50%;overflow:hidden;background:#fff;border:.5vh solid #ffffff55}
+  .av{width:calc(9*var(--u));height:calc(9*var(--u));border-radius:50%;overflow:hidden;background:#fff;border:calc(.5*var(--u)) solid #ffffff55}
   .r1 .av{border-color:#ffd23a}
   .av svg{width:100%;height:100%}
-  .nm{font-family:Anton,Impact;font-size:4.4vh;letter-spacing:.03em}
-  .nm small{display:block;font-family:Inter;font-size:1.9vh;color:#c8b8ff;letter-spacing:0}
-  .pt{font-family:Anton,Impact;font-size:5.2vh;color:#ffd23a;white-space:nowrap}
-  .empty{text-align:center;font-size:3vh;color:#c8b8ff;margin-top:12vh}
-  .ft{display:flex;justify-content:space-between;align-items:center;margin-top:2vh;gap:2vw}
-  .team{background:#ffffff10;border-radius:2vh;padding:1vh 2.4vw;font-size:2.4vh}
-  .team b{font-family:Anton,Impact;font-size:3.8vh;color:#7ef0a0;margin:0 .6vw}
-  .rules{font-size:1.8vh;color:#c8b8ff;text-align:right}
-  .setup{max-width:640px;margin:10vh auto;background:#17112e;border:1px solid #3a2a6a;border-radius:18px;padding:26px;font-size:18px}
+  .nm{font-family:Anton,Impact;font-size:calc(4.4*var(--u));letter-spacing:.03em}
+  .nm small{display:block;font-family:Inter;font-size:calc(1.9*var(--u));color:#c8b8ff;letter-spacing:0}
+  .pt{font-family:Anton,Impact;font-size:calc(5.2*var(--u));color:#ffd23a;white-space:nowrap}
+  .empty{text-align:center;font-size:calc(3*var(--u));color:#c8b8ff;margin-top:calc(12*var(--u))}
+  .ft{display:flex;justify-content:space-between;align-items:center;margin-top:calc(2*var(--u));gap:2vw}
+  .team{background:#ffffff10;border-radius:calc(2*var(--u));padding:calc(1*var(--u)) 2.4vw;font-size:calc(2.4*var(--u))}
+  .team b{font-family:Anton,Impact;font-size:calc(3.8*var(--u));color:#7ef0a0;margin:0 .6vw}
+  .rules{font-size:calc(1.8*var(--u));color:#c8b8ff;text-align:right}
+  .setup{max-width:640px;margin:calc(10*var(--u)) auto;background:#17112e;border:1px solid #3a2a6a;border-radius:18px;padding:26px;font-size:18px}
   .setup label{display:block;margin:12px 0 4px;color:#c8b8ff}
   .setup input{font-size:22px;padding:8px 12px;border-radius:10px;border:2px solid #7a5aff;background:#0a0618;color:#fff}
   .setup button{margin-top:18px;font-size:22px;padding:12px 22px;border-radius:12px;border:0;background:#ffd23a;color:#2a1a00;font-weight:900;cursor:pointer}
-  .err{color:#ffcf3a;font-size:1.8vh;text-align:center;margin-top:1vh}
+  .err{color:#ffcf3a;font-size:calc(1.8*var(--u));text-align:center;margin-top:calc(1*var(--u))}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script src="game.js?v=13"></script>
 <script>
+/* sichtbare Höhe (iPad-Safari: 100vh ist größer als der sichtbare Bereich) */
+const setU = () => document.documentElement.style.setProperty("--u", (window.innerHeight * 0.97 / 100) + "px");
+setU(); addEventListener("resize", setU); addEventListener("orientationchange", () => setTimeout(setU, 300));
 /* Live-Highscore für eine Stunde: live.html?from=<ms>&to=<ms>  (ohne Parameter: Einstellungsseite) */
 const GAMES = ["exam-check", "bazaar", "company-spy", "polite", "night-train", "visa-officer"], DOUBLE = ["visa-officer"];
 const $ = id => document.getElementById(id), P = new URLSearchParams(location.search);
