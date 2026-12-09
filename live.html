@@ -8,10 +8,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#3a2a6a 0%,#0a0618 65%);color:#fff;font-family:Inter,Arial,sans-serif;overflow:hidden}
+  body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#3a2a6a 0%,#0a0618 65%);color:#fff;font-family:Inter,Arial,sans-serif;overflow-x:hidden;overflow-y:auto}
   body:before{content:"";position:fixed;inset:-50%;background:repeating-conic-gradient(from 0deg,#ffffff06 0 8deg,transparent 8deg 20deg);animation:rot 60s linear infinite;pointer-events:none}
   @keyframes rot{to{transform:rotate(360deg)}}
-  main{position:relative;max-width:1280px;margin:0 auto;padding:2.2vh 3vw}
+  main{position:relative;max-width:1280px;margin:0 auto;padding:2vh 3vw 1.5vh}
   .hd{display:flex;align-items:center;justify-content:space-between;gap:20px}
   h1{font-family:Anton,Impact,sans-serif;font-size:6vh;margin:0;letter-spacing:.03em;line-height:1}
   h1 .live{display:inline-block;background:#ff2a4a;color:#fff;font-family:Inter,Arial;font-weight:900;font-size:2.2vh;padding:.5vh 1.2vh;border-radius:8px;vertical-align:middle;margin-left:1vw;animation:bl 1.4s infinite}
@@ -19,24 +19,24 @@
   .sub{color:#c8b8ff;font-size:2.2vh;margin-top:.6vh}
   .clock{text-align:right;font-family:Anton,Impact;font-size:5vh;color:#ffd23a;line-height:1}
   .clock small{display:block;font-family:Inter;font-size:1.8vh;color:#c8b8ff}
-  .board{display:grid;gap:1.6vh;margin-top:3vh}
-  .row{display:grid;grid-template-columns:9vh 11vh 1fr auto;align-items:center;gap:2vw;background:linear-gradient(90deg,#ffffff14,#ffffff06);border:1px solid #ffffff22;border-radius:2vh;padding:1.2vh 2.4vw;transition:transform .6s,box-shadow .6s}
+  .board{display:grid;gap:1.2vh;margin-top:2vh}
+  .row{display:grid;grid-template-columns:8vh 9vh 1fr auto;align-items:center;gap:2vw;background:linear-gradient(90deg,#ffffff14,#ffffff06);border:1px solid #ffffff22;border-radius:2vh;padding:.8vh 2.4vw;transition:transform .6s,box-shadow .6s}
   .row.r1{background:linear-gradient(90deg,#ffd23a40,#ffffff08);border-color:#ffd23a;box-shadow:0 0 4vh #ffd23a33}
   .row.r2{border-color:#d8e0f0} .row.r3{border-color:#e0904a}
   .row.up{animation:up 1.2s}
   @keyframes up{0%{transform:scale(1.06);box-shadow:0 0 6vh #7ef0a0}100%{transform:scale(1)}}
-  .rk{font-family:Anton,Impact;font-size:6vh;text-align:center;line-height:1}
+  .rk{font-family:Anton,Impact;font-size:5.2vh;text-align:center;line-height:1}
   .r1 .rk{color:#ffd23a} .r2 .rk{color:#e0e8f8} .r3 .rk{color:#f0a060}
-  .av{width:11vh;height:11vh;border-radius:50%;overflow:hidden;background:#fff;border:.5vh solid #ffffff55}
+  .av{width:9vh;height:9vh;border-radius:50%;overflow:hidden;background:#fff;border:.5vh solid #ffffff55}
   .r1 .av{border-color:#ffd23a}
   .av svg{width:100%;height:100%}
-  .nm{font-family:Anton,Impact;font-size:5vh;letter-spacing:.03em}
+  .nm{font-family:Anton,Impact;font-size:4.4vh;letter-spacing:.03em}
   .nm small{display:block;font-family:Inter;font-size:1.9vh;color:#c8b8ff;letter-spacing:0}
-  .pt{font-family:Anton,Impact;font-size:6vh;color:#ffd23a;white-space:nowrap}
+  .pt{font-family:Anton,Impact;font-size:5.2vh;color:#ffd23a;white-space:nowrap}
   .empty{text-align:center;font-size:3vh;color:#c8b8ff;margin-top:12vh}
-  .ft{display:flex;justify-content:space-between;align-items:center;margin-top:3vh;gap:2vw}
-  .team{background:#ffffff10;border-radius:2vh;padding:1.4vh 2.4vw;font-size:2.4vh}
-  .team b{font-family:Anton,Impact;font-size:4.4vh;color:#7ef0a0;margin:0 .6vw}
+  .ft{display:flex;justify-content:space-between;align-items:center;margin-top:2vh;gap:2vw}
+  .team{background:#ffffff10;border-radius:2vh;padding:1vh 2.4vw;font-size:2.4vh}
+  .team b{font-family:Anton,Impact;font-size:3.8vh;color:#7ef0a0;margin:0 .6vw}
   .rules{font-size:1.8vh;color:#c8b8ff;text-align:right}
   .setup{max-width:640px;margin:10vh auto;background:#17112e;border:1px solid #3a2a6a;border-radius:18px;padding:26px;font-size:18px}
   .setup label{display:block;margin:12px 0 4px;color:#c8b8ff}
