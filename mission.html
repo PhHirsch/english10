@@ -65,12 +65,14 @@ function teacher() {
     <div class="card"><p>Eine Zeile pro Schüler: <b>Name Code</b> (z. B. <i>Shadow Fox TIGER-123</i>). Einfach aus IServ hineinkopieren.</p>
     <textarea id="t" placeholder="Shadow Fox TIGER-123"></textarea><button class="btn p" id="go">Prüfen</button><div id="out"></div></div>`;
   $("go").onclick = () => {
-    const rows = $("t").value.split(/\n/).map(x => x.trim()).filter(Boolean).map(line => {
+    const lines = $("t").value.split(/\n/).map(x => x.trim()).filter(Boolean), seen = {};
+    lines.forEach(l => { const k = norm(l.replace(/[A-Za-z]+-\d{3}\s*$/, "")); seen[k] = (seen[k] || 0) + 1; });
+    const rows = lines.map(line => {
       const m = line.match(/^(.*?)[\s:,;–-]+([A-Za-z]+-\d{3})\s*$/);
       if (!m) return `<tr><td colspan="3">${esc(line)}</td><td>❓ kein Code erkannt</td></tr>`;
       const name = m[1], code = m[2].toUpperCase();
       let lv = 0; for (let l = 1; l <= 3; l++) if (codeFor(name, l) === code) lv = l;
-      return `<tr><td>${esc(name)}</td><td>${esc(code)}</td><td>${lv ? LEVELS[lv].i + " " + LEVELS[lv].n : ""}</td><td>${lv ? "✅" : "❌ falsch (Bronze wäre " + codeFor(name, 1) + ")"}</td></tr>`;
+      return `<tr><td>${esc(name)}</td><td>${esc(code)}</td><td>${lv ? LEVELS[lv].i + " " + LEVELS[lv].n : ""}</td><td>${lv ? "✅" : "❌ falsch (Bronze wäre " + codeFor(name, 1) + ")"}${seen[norm(name)] > 1 ? " ⚠️ Name doppelt" : ""}</td></tr>`;
     });
     $("out").innerHTML = `<table><tr><th>Name</th><th>Code</th><th>Stufe</th><th></th></tr>${rows.join("")}</table>`;
   };
