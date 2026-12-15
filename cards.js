@@ -1,7 +1,7 @@
 /* Trading cards: jede Karte gehört fest zu einem Spiel – kein Zufall.
    Bekommen: mindestens 1 Stern · Gold: 3 Sterne · 👑: ohne Fehler (Flawless) · 🔥: Hard mode geschafft */
 /* Noch nicht freigegebene Spiele (Lobby + Album blenden sie aus). Zum Freischalten die id hier löschen. */
-window.LOCKED = ["passive", "final-u2"];
+window.LOCKED = ["passive", "final-u2", "passive-2", "passive-3"]; /* Step 2+3 gesperrt bis nach der Vertretung */
 /* Automatisch freischalten ab Datum (JJJJ-MM-TT, 0 Uhr): */
 (function () { const AB = { "pp-factory": "2026-12-16", "passive-1": "2026-12-16", "passive-2": "2026-12-16", "passive-3": "2026-12-16" };
   const now = new Date(); Object.keys(AB).forEach(id => { const d = AB[id].split("-").map(Number); if (now < new Date(d[0], d[1] - 1, d[2])) window.LOCKED.push(id); }); })();

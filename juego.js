@@ -343,8 +343,9 @@
       <div id="coinbox" style="margin:12px auto;padding:12px;background:var(--bubble);border-radius:12px;max-width:460px"></div>
       ${S.wrong.length ? `<div style="text-align:left"><b>Look at this again:</b> <span class="small">– Das solltest du nochmal anschauen:</span><ul>${S.wrong.map(id => `<li>${solText(task(id))}</li>`).join("")}</ul></div>` : `<p>🌟 No mistakes – perfect!</p>`}
       ${G.noHard || G.hard ? "" : `<div class="rule" style="margin:12px auto;max-width:520px"><b>🔥 Dare you? – HARD MODE</b><br>Type instead of choosing, with a time limit and no hints. Your own crown! <div class="de">Eintippen statt Auswählen, mit Zeitlimit und ohne Tipps – mit eigener Krone.</div><div class="row c" style="margin-top:8px"><button class="btn" id="hard">🔥 Play in hard mode</button></div></div>`}
-      <div class="row c"><button class="btn primary" id="again">Play again / new player</button><button class="btn" onclick="location.href='./'">← All games</button></div></div>`);
+      <div class="row c">${(() => { try { return localStorage.getItem("e10-mission") ? `<button class="btn primary" onclick="location.href='mission.html'">🕵️ Back to the mission</button>` : ""; } catch (e) { return ""; } })()}<button class="btn primary" id="again">Play again / new player</button><button class="btn" onclick="location.href='./'">← All games</button></div></div>`);
     wire();
+    try { localStorage.setItem("e10-done-" + G.id, JSON.stringify({ t: Date.now(), m: S.mistakes })); } catch (e) { } /* für mission.html */
     E8.reportInto("coinbox", G.id, S, save);
     $("again").onclick = () => { reset(); intro(); };
     if ($("hard")) $("hard").onclick = () => { location.href = location.pathname + "?mode=hard"; };

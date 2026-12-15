@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>The Passive Mission · The Hirsch Games</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0%,#1d2a44 0%,#07080d 70%);color:#eef2fa;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 18px 80px}
+  h1{font-family:Anton,Impact,"Arial Narrow Bold",sans-serif;font-weight:400;letter-spacing:.05em;font-size:40px;margin:6px 0 2px;color:#ffd23a;text-align:center}
+  .sub{text-align:center;color:#b9c3d6;margin-bottom:16px}
+  .de{display:block;font-size:14px;color:#9fb0cc;margin-top:3px}
+  .card{background:rgba(16,22,36,.92);border:2px solid #2c3a58;border-radius:16px;padding:16px 18px;margin:14px 0;position:relative}
+  .card.done{border-color:#3fbf6a}
+  .card.locked{opacity:.5}
+  .card h2{margin:0 0 6px;font-size:22px}
+  .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ffd23a;color:#1a1400;font-weight:800;margin-right:8px}
+  .card.done .num{background:#3fbf6a;color:#fff}
+  .st{position:absolute;right:16px;top:16px;font-weight:800;font-size:15px}
+  input{font-size:20px;padding:10px 12px;border-radius:10px;border:2px solid #3a4a6a;background:#0b101c;color:#fff;width:100%;max-width:320px}
+  .btn{display:inline-block;font-size:19px;padding:12px 20px;border-radius:12px;border:2px solid #3a4a6a;background:#18223a;color:#fff;cursor:pointer;font-weight:700;text-decoration:none;margin:8px 8px 0 0}
+  .btn.p{background:#ffd23a;border-color:#ffd23a;color:#1a1400}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .agent{font-size:26px;font-weight:800;color:#ffd23a}
+  .vault{text-align:center;border-color:#ffd23a;background:linear-gradient(160deg,#2a2208,#101624)}
+  .code{font-family:Menlo,Consolas,monospace;font-size:44px;font-weight:800;letter-spacing:.08em;color:#fff;background:#000;border-radius:12px;padding:10px 18px;display:inline-block;margin:8px 0}
+  .medal{font-size:22px;font-weight:800}
+  .send{background:#0b101c;border-radius:10px;padding:10px 14px;margin-top:10px;text-align:left;line-height:1.5}
+  .small{font-size:14px;color:#9fb0cc}
+  .err{color:#ff8a8a;font-weight:700}
+  textarea{width:100%;min-height:220px;font-size:16px;background:#0b101c;color:#fff;border:2px solid #3a4a6a;border-radius:10px;padding:10px}
+  table{border-collapse:collapse;width:100%;margin-top:10px}td,th{border:1px solid #2c3a58;padding:6px 8px;text-align:left}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="game.js?v=21"></script>
+<script>
+/* Vertretungs-Mission 16.12.2026: Agentenname → Pflicht (Step 0 + 1) → Code; Hard-Modes = Silber/Gold.
+   Lehrer-Prüfung: mission.html?check */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const KEY = "e10-mission";
+const WORDS = ["TIGER", "MANGO", "CHAI", "LOTUS", "CAMEL", "SPICE", "RUBY", "COBRA", "TEMPLE", "MONSOON", "PEACOCK", "TRAIN", "SARI", "CURRY", "ELEPHANT", "KITE"];
+const LEVELS = [null, { n: "Bronze", i: "🥉" }, { n: "Silver", i: "🥈" }, { n: "Gold", i: "🥇" }];
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
+function codeFor(name, level) {
+  let h = 2166136261; const s = norm(name) + "|" + level + "|hirsch-1612";
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return WORDS[h % 16] + "-" + (100 + (Math.floor(h / 16) % 900));
+}
+const getM = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+const setM = m => { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) {} };
+function doneAfter(id, start) { try { const d = JSON.parse(localStorage.getItem("e10-done-" + id)); return !!(d && d.t >= start); } catch (e) { return false; } }
+
+const MISSIONS = [
+  { id: "pp-factory", href: "pp-factory.html", icon: "🏭", name: "The Participle Factory", what: "Train the <b>3rd form</b> of verbs (make – made – <b>made</b>).", de: "Du übst die 3. Form der Verben. Die brauchst du gleich.", time: "ca. 15 min" },
+  { id: "passive-1", href: "passive-tea.html", icon: "🍵", name: "The Tea Factory Tour", what: "Discover something new: the <b>passive</b> (The tea <b>is packed</b>.)", de: "Du entdeckst etwas Neues: das Passiv. Lies die Regel-Kästen genau!", time: "ca. 20 min" }
+];
+
+function teacher() {
+  $("app").innerHTML = `<h1>🔍 Code check</h1><div class="sub">Nur für die Lehrkraft</div>
+    <div class="card"><p>Eine Zeile pro Schüler: <b>Name Code</b> (z. B. <i>Shadow Fox TIGER-123</i>). Einfach aus IServ hineinkopieren.</p>
+    <textarea id="t" placeholder="Shadow Fox TIGER-123"></textarea><button class="btn p" id="go">Prüfen</button><div id="out"></div></div>`;
+  $("go").onclick = () => {
+    const rows = $("t").value.split(/\n/).map(x => x.trim()).filter(Boolean).map(line => {
+      const m = line.match(/^(.*?)[\s:,;–-]+([A-Za-z]+-\d{3})\s*$/);
+      if (!m) return `<tr><td colspan="3">${esc(line)}</td><td>❓ kein Code erkannt</td></tr>`;
+      const name = m[1], code = m[2].toUpperCase();
+      let lv = 0; for (let l = 1; l <= 3; l++) if (codeFor(name, l) === code) lv = l;
+      return `<tr><td>${esc(name)}</td><td>${esc(code)}</td><td>${lv ? LEVELS[lv].i + " " + LEVELS[lv].n : ""}</td><td>${lv ? "✅" : "❌ falsch (Bronze wäre " + codeFor(name, 1) + ")"}</td></tr>`;
+    });
+    $("out").innerHTML = `<table><tr><th>Name</th><th>Code</th><th>Stufe</th><th></th></tr>${rows.join("")}</table>`;
+  };
+}
+
+function render() {
+  const m = getM();
+  let h = `<h1>🕵️ THE PASSIVE MISSION</h1><div class="sub">Your teacher is away today. HQ has a secret mission for you.<span class="de">Dein Lehrer ist heute nicht da. Du bekommst eine geheime Mission.</span></div>`;
+  if (!m) {
+    h += `<div class="card"><h2><span class="num">1</span>Choose your agent name</h2>
+      <p>Invent a secret name, e.g. <i>Shadow Fox</i>. <span class="de">Denk dir einen Fantasienamen aus. Schreib ihn dir auf! Du brauchst ihn am Ende genau so.</span></p>
+      <div class="row"><input id="nm" maxlength="24" placeholder="Agent name" autocomplete="off"><button class="btn p" id="ok">Start the mission</button></div><div id="e" class="err"></div></div>`;
+    $("app").innerHTML = h;
+    $("ok").onclick = () => {
+      const v = $("nm").value.trim();
+      if (norm(v).length < 3) { $("e").textContent = "At least 3 letters. – Mindestens 3 Buchstaben."; return; }
+      const d = new Date(); d.setHours(0, 0, 0, 0);
+      setM({ name: v, start: d.getTime() }); render();
+    };
+    return;
+  }
+  const done = MISSIONS.map(x => doneAfter(x.id, m.start));
+  const hard = MISSIONS.filter(x => doneAfter(x.id + "-hard", m.start)).length;
+  const level = done.every(Boolean) ? 1 + hard : 0;
+  const se = E8.getSession();
+  h += `<div class="card done"><div class="small">Agent name · Fantasiename</div><div class="agent">🕵️ ${esc(m.name)}</div>
+    <div class="small" style="margin-top:6px">${se ? "✅ Logged in – you get coins too." : `🪙 Not logged in. <a href="./" style="color:#ffd23a">Log in on the start page</a> to get coins, then come back with this link. <span class="de">Nicht angemeldet: Für Münzen auf der Startseite anmelden und dann wieder hierher.</span>`}</div>
+    <button class="btn" id="chg" style="font-size:14px;padding:6px 10px">Wrong name? Change it</button></div>`;
+  MISSIONS.forEach((x, i) => {
+    const locked = i > 0 && !done[i - 1];
+    h += `<div class="card ${done[i] ? "done" : locked ? "locked" : ""}"><span class="st">${done[i] ? "✅ done" : locked ? "🔒" : "⏳ " + x.time}</span>
+      <h2><span class="num">${i + 2}</span>${x.icon} ${x.name}</h2><p>${x.what}<span class="de">${x.de}</span></p>
+      ${locked ? `<p class="small">First finish mission ${i + 1}. – Erst Mission ${i + 1} beenden.</p>` : `<a class="btn ${done[i] ? "" : "p"}" href="${x.href}">${done[i] ? "Play again" : "▶ Start"}</a>`}</div>`;
+  });
+  if (!level) {
+    h += `<div class="card locked vault"><h2>🔐 The vault</h2><p>Finish missions 2 and 3 to open the vault and get your secret code.<span class="de">Schaffe beide Spiele bis zum Ende. Dann bekommst du deinen Geheim-Code.</span></p></div>`;
+  } else {
+    h += `<div class="card vault"><h2>🔓 Vault open!</h2><div class="medal">${LEVELS[level].i} ${LEVELS[level].n} agent</div>
+      <div class="code">${codeFor(m.name, level)}</div>
+      <div class="send">📮 <b>Send this to your teacher:</b> IServ → <b>Aufgaben</b> → <b>The Passive Voice</b><br>
+      Write: <b>${esc(m.name)} ${codeFor(m.name, level)}</b>
+      <span class="de">Schick deinen Fantasienamen und den Code genau so über IServ (Aufgaben → „The Passive Voice“).</span></div></div>
+      <div class="card"><h2>🔥 Bonus: become a ${level < 3 ? LEVELS[level + 1].n : "Gold"} agent</h2>
+      ${level < 3 ? `<p>At the end of each game there is a <b>HARD MODE</b> button. Finish a game in hard mode → better medal, <b>new code</b>!
+      <span class="de">Spiele ein Spiel im HARD MODE (Knopf am Ende des Spiels). Dann bekommst du eine bessere Medaille und einen neuen Code. Schick dann den neuen Code!</span></p>
+      ${MISSIONS.map(x => doneAfter(x.id + "-hard", m.start) ? `<span class="btn">✅ ${x.icon} hard</span>` : `<a class="btn p" href="${x.href}?mode=hard">🔥 ${x.icon} ${x.name} · hard</a>`).join("")}`
+      : `<p>🥇 You are a Gold agent! Now play what you like: <b>Verb Rush</b> or the vocabulary bosses. <span class="de">Super! Jetzt darfst du frei spielen.</span></p><a class="btn p" href="verb-rush.html">⚡ Verb Rush</a><a class="btn" href="./">All games</a>`}</div>`;
+  }
+  $("app").innerHTML = h;
+  $("chg").onclick = () => {
+    if (!confirm("Change your name? Your mission starts again. – Name ändern? Die Mission beginnt dann von vorn.")) return;
+    localStorage.removeItem(KEY); render();
+    const old = $("ok").onclick; $("ok").onclick = () => { old(); const n = getM(); if (n) { n.start = Date.now(); setM(n); render(); } };
+  };
+}
+if (/[?&]check/.test(location.search)) teacher(); else render();
+window.addEventListener("pageshow", e => { if (e.persisted && !/[?&]check/.test(location.search)) render(); });
+</script>
+</body>
+</html>
