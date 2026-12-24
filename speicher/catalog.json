@@ -145,6 +145,90 @@
 "kind": "braids"
 },
 {
+"id": "brow-normal",
+"slot": "brows",
+"name": "Normal",
+"price": 0,
+"kind": "normal"
+},
+{
+"id": "brow-thick",
+"slot": "brows",
+"name": "Thick",
+"price": 0,
+"kind": "thick"
+},
+{
+"id": "brow-thin",
+"slot": "brows",
+"name": "Thin",
+"price": 0,
+"kind": "thin"
+},
+{
+"id": "brow-raised",
+"slot": "brows",
+"name": "Surprised",
+"price": 30,
+"kind": "raised"
+},
+{
+"id": "brow-mono",
+"slot": "brows",
+"name": "Monobrow",
+"price": 80,
+"kind": "mono"
+},
+{
+"id": "hs-boxer",
+"slot": "hairstyle",
+"name": "Boxer cut",
+"price": 0,
+"kind": "boxer"
+},
+{
+"id": "hs-sidepart",
+"slot": "hairstyle",
+"name": "Side part",
+"price": 0,
+"kind": "sidepart"
+},
+{
+"id": "hs-curtains",
+"slot": "hairstyle",
+"name": "Middle part",
+"price": 0,
+"kind": "curtains"
+},
+{
+"id": "hs-spiky",
+"slot": "hairstyle",
+"name": "Spiky",
+"price": 0,
+"kind": "spiky"
+},
+{
+"id": "hs-afro",
+"slot": "hairstyle",
+"name": "Afro",
+"price": 0,
+"kind": "afro"
+},
+{
+"id": "hs-quiff",
+"slot": "hairstyle",
+"name": "Quiff",
+"price": 60,
+"kind": "quiff"
+},
+{
+"id": "hs-mullet",
+"slot": "hairstyle",
+"name": "Mullet",
+"price": 80,
+"kind": "mullet"
+},
+{
 "id": "hs-scarf-blue",
 "slot": "hairstyle",
 "name": "Blue headscarf",
