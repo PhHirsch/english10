@@ -29,5 +29,6 @@ hj=open("house_head.part").read().replace("/*HCATALOG*/",json.dumps(hcat_js,ensu
 open("../house.js","w").write(hj)
 shop["house"]={"items":{c["id"]:[c["slot"],c["price"],c.get("lvl",0),c.get("months",0),c.get("stars",0)]+([c["adv"]] if "adv" in c else []) for c in hcat if c.get("unit",0)==0 or c.get("unit") in ACTIVE_UNITS},
   "slots":HI.HSLOTS,"default":HI.HDEFAULT,"stages":HI.STAGES,"yardStage":HI.YARD_STAGE}
+shop["city"]=json.load(open("stadt.json"))  # 3D-Stadt: Möbelpreise, Belohnungen, Haustiere
 open("../shop.json","w").write(json.dumps(shop,separators=(",",":")))
 print(len(hcat),"Hausteile")
