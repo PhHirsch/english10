@@ -31,7 +31,7 @@ window.GAMES = {
   "verbrush": ["verb-rush.html", "Verb Rush"],
   "series": ["series.html", "The Map of Three Oceans"],
   "soon": ["", "New games are coming"],
-  "final-u2": ["jefe-final.html?u=2", "The Monsoon"],
+  "final-u2": ["final.html?u=2", "The Monsoon"],
   "gremlin-u2": ["gremlin.html", "The Typo Gremlin"]
 };
 /* Werte: 40–99. Trefferquote (beste der letzten 3 Runden je Spiel) zählt am meisten, dazu ein Bonus für viele verschiedene Spiele.

@@ -11,5 +11,5 @@ window.MISSIONEN = { basis: "https://phhirsch.github.io/english10/", liste: [
  { u: 2, n: "Verb Rush", t: "Irregular verbs", f: "verb-rush.html", ort: "Tourist Info", p: [16.4, 3], stand: 0, i: "Die Tourist Info braucht jemanden, der die unregelmäßigen Verben im Schlaf kann." },
  { u: 2, n: "The Map of Three Oceans", t: "Lesen · die Serie", f: "series.html", ort: "Subway", p: [-19.5, 5.9], stand: 0, i: "Maya findet einen alten Koffer, einen halben Kompass und eine seltsame Karte." },
  { u: 2, n: "Vocabulary Bosses", t: "Vokabel-Bosse", f: "boss.html", pre: "boss-", ort: "Library", p: [-29.5, -17.4], stand: 0, i: "In der Bibliothek warten die Vokabel-Bosse. Es geht immer mit dem nächsten weiter, den du noch nicht besiegt hast." },
- { u: 2, n: "The Monsoon", t: "Final boss", f: "jefe-final.html?u=2", ort: "Aussichtspunkt hinter der Kirche", p: [-25, -39.5], stand: 0, boss: 1, i: "Der Endgegner von Unit 2. Die Gewitterwolke hängt weit draußen über den Hügeln. Vom Aussichtspunkt aus forderst du sie heraus." }
+ { u: 2, n: "The Monsoon", t: "Final boss", f: "final.html?u=2", ort: "Aussichtspunkt hinter der Kirche", p: [-25, -39.5], stand: 0, boss: 1, i: "Der Endgegner von Unit 2. Die Gewitterwolke hängt weit draußen über den Hügeln. Vom Aussichtspunkt aus forderst du sie heraus." }
 ] };
